@@ -1,5 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFF7F9;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Our Little Photo Booth</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF3F7">
 <!-- for Google and link previews (WhatsApp, LINE, …); the canonical address makes ?v=… links count as the same page -->
 <meta name="description" content="A free online photo booth for two ♡ Take cute photo strips with frames, or take photos together from two phones in a live room. Photos stay on your device.">
 <link rel="canonical" href="https://fadlefatra-eng.github.io/photo-booth/">
@@ -12,7 +14,6 @@
 <!-- (v4.23.1) the icon lives in the home-page repo (fadlefatra-eng.github.io): browser tab, Home Screen, Google -->
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -24,6 +25,7 @@
     --pink-300:#FFB3D1;
     --pink-400:#FF8FB3;
     --rose-600:#E14F7A;
+    --rose-700:#B82E58;
     --rose-800:#93264F;
     --plum-900:#3B1626;
     --white:#FFFFFF;
@@ -52,6 +54,12 @@
   img,canvas{max-width:100%; display:block;}
   a{color:inherit;}
   :focus-visible{outline:3px solid var(--rose-600); outline-offset:3px; border-radius:6px;}
+  .btn-primary:focus-visible, .btn-shutter:focus-visible, .chip.active:focus-visible, .tool-tab.active:focus-visible,
+  .frame-tab.active:focus-visible, .st-tools button[aria-pressed="true"]:focus-visible, .st-tab.active:focus-visible,
+  .st-pens button[aria-pressed="true"]:focus-visible, .st-sizes button[aria-checked="true"]:focus-visible,
+  .update-go:focus-visible, .live-mode button.active:focus-visible, .pose-modes button.active:focus-visible{
+    outline:2px solid var(--plum-900); outline-offset:2px; box-shadow:0 0 0 2px var(--white);
+  }
   ::selection{background:var(--pink-300); color:var(--plum-900);}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
@@ -122,7 +130,7 @@
     min-height:52px;
   }
   .btn:active{transform:scale(.97);}
-  .btn-primary{background:linear-gradient(135deg,var(--pink-400),var(--rose-600)); color:var(--white); box-shadow:var(--shadow-pink);}
+  .btn-primary{background:linear-gradient(135deg,#D33B69,#B82E58); color:var(--white); box-shadow:var(--shadow-pink);}
   .btn-primary:hover{box-shadow:0 22px 44px -16px rgba(147,38,79,0.45); transform:translateY(-1px);}
   .btn-secondary{background:var(--white); color:var(--rose-700,var(--rose-600)); border:1.5px solid var(--pink-300); box-shadow:var(--shadow-soft);}
   .btn-secondary:hover{border-color:var(--rose-600);}
@@ -248,6 +256,8 @@
   .support-card .btn{display:inline-flex; align-items:center; justify-content:center; width:100%; max-width:320px; min-height:48px; padding:12px 18px; font-size:.86rem; text-decoration:none;}
   .support-via{display:block; margin-top:8px; font-size:.74rem; color:var(--rose-800); opacity:.9;}
   .foot-support{display:inline-block; padding:12px 4px; color:var(--rose-800); font-weight:600; text-decoration:underline; text-underline-offset:3px;}
+  .foot-report{min-height:44px; padding:12px 4px; border:none; background:none; color:var(--rose-800); font-family:inherit; font-size:inherit;
+    font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}   /* (v4.25) */
   .sup-pill{text-decoration:none; white-space:nowrap;}
   @media (max-width:359px){   /* one line on 320px phones too */
     .al-pill.sup-pill{font-size:.72rem;}   /* (.al-pill is defined further down, so two classes win) */
@@ -270,7 +280,7 @@
   /* primary action stays reachable however long the page gets */
   .step-footer{
     position:sticky; bottom:0; z-index:20; margin-top:24px;
-    padding:14px 0 16px;
+    padding:14px env(safe-area-inset-right, 0px) calc(16px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
     background:linear-gradient(to top, rgba(255,241,246,.6) 45%, rgba(255,241,246,0));   /* light veil: the aurora shows through */
   }
   .step h2{font-size:clamp(1.4rem,4vw,1.8rem); text-align:center; color:var(--plum-900);}
@@ -372,11 +382,11 @@
   /* while the photos are being taken: no buttons or guides over you, and the picture stays put */
   .camera-stage.shooting .idol-btn, .camera-stage.shooting .idol-hint, .camera-stage.shooting .idol-guide{display:none !important;}
   .camera-stage.shooting .idol-grab{pointer-events:none;}
-  .flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none;}
+  .flash{position:absolute; inset:0; z-index:6; background:#fff; opacity:0; pointer-events:none;}
   .flash.on{animation:flash-pop .38s ease;}
   @keyframes flash-pop{0%{opacity:0;}15%{opacity:.9;}100%{opacity:0;}}
   .countdown{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    position:absolute; inset:0; z-index:7; display:flex; align-items:center; justify-content:center;
     font-family:var(--font-display); font-weight:700; color:#fff; font-size:5.2rem;
     text-shadow:0 6px 24px rgba(0,0,0,.35); pointer-events:none; opacity:0;
   }
@@ -443,7 +453,7 @@
   .editor .preview-pane canvas{max-height:38vh;}
   .tool-tabs{display:flex; gap:3px; background:var(--white); border-radius:999px; padding:4px; box-shadow:var(--shadow-soft);}
   .tool-tab{flex:1; min-width:0; border:none; background:none; border-radius:999px; padding:10px 2px; font-size:.76rem; font-weight:600; color:var(--rose-800);}
-  .tool-tab.active{background:var(--rose-600); color:#fff;}
+  .tool-tab.active{background:var(--rose-700); color:#fff;}
   .tool-panel{background:var(--white); border-radius:var(--radius-md); padding:14px; margin-top:10px; box-shadow:var(--shadow-soft);}
   .tool-panel > * + *{margin-top:12px;}
   .ldr-toggle{display:block; margin:14px auto 0; background:none; border:none; color:var(--rose-800); font-size:.82rem; font-weight:600; text-decoration:underline; padding:8px;}
@@ -487,7 +497,6 @@
   .brand{display:inline-flex; align-items:center; min-height:44px; padding:0 6px 0 0;}
   .ldr-toggle{min-height:44px; padding:12px;}
   .swatch-hint .btn-text{min-height:36px;}
-  .live-unmute{min-height:36px; padding:8px 12px;}
   .frame-card span, .frame-pick-row .frame-card span{font-size:.78rem;}
   .motion-note, .swatch-hint{font-size:.8rem;}
 
@@ -504,15 +513,15 @@
   #confirmModal{z-index:95;}   /* "are you sure?" must show above the custom frame editor */
   .cf-editor{position:fixed; inset:0; z-index:88; background:var(--blush-50); overflow-y:auto; -webkit-overflow-scrolling:touch;}
   .cf-inner{max-width:560px; margin:0 auto; padding:0 16px 40px;}
-  .cf-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; background:var(--blush-50); border-bottom:1px solid var(--blush-100);}
-  /* one line only: the head must stay 64px tall, because the preview sticks right below it (top:64px) */
+  .cf-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(10px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) 10px env(safe-area-inset-left, 0px); background:var(--blush-50); border-bottom:1px solid var(--blush-100);}
+  /* one line only: the head must stay 64px tall (plus top safe-area), because the preview sticks right below it */
   .cf-head h3{font-size:1.1rem; color:var(--plum-900); flex:1; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .cf-head .btn-text{white-space:nowrap;}
   .cf-save{min-height:44px; padding:10px 18px; font-size:.85rem; white-space:nowrap;}
   /* the preview stays in view while you change position and size below it */
   /* solid, with a closing line: whatever scrolls up disappears cleanly under the preview
      (a fade-out let the cards show through half-cut, especially in forced-dark browsers) */
-  .cf-preview{position:sticky; top:64px; z-index:2; display:flex; justify-content:center; padding:10px 0 10px; background:var(--blush-50); border-bottom:1px solid var(--pink-200); box-shadow:0 10px 14px -12px rgba(147,38,79,.35);}
+  .cf-preview{position:sticky; top:calc(64px + env(safe-area-inset-top, 0px)); z-index:2; display:flex; justify-content:center; padding:10px 0 10px; background:var(--blush-50); border-bottom:1px solid var(--pink-200); box-shadow:0 10px 14px -12px rgba(147,38,79,.35);}
   .cf-preview canvas{max-height:30vh; width:auto; border-radius:12px; box-shadow:var(--shadow-pink);}
   .cf-section{background:var(--white); border-radius:var(--radius-md); padding:14px; margin-top:12px; box-shadow:var(--shadow-soft);}
   .cf-section > * + *{margin-top:10px;}
@@ -528,7 +537,7 @@
   /* sticker studio (v4.12): one photo big — move, resize and turn your stickers. Everything fits one phone
      screen without scrolling (the photo shrinks on short screens) */
   .st-inner{max-width:520px; margin:0 auto; padding:0 16px 14px; display:flex; flex-direction:column; gap:6px;}
-  .st-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:6px; padding:6px 0 2px; background:var(--blush-50);}
+  .st-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:6px; padding:calc(6px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) 2px env(safe-area-inset-left, 0px); background:var(--blush-50);}
   .st-head h3{flex:1; min-width:0; text-align:center; font-size:1.02rem; color:var(--plum-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .st-nav{width:44px; height:44px; flex:0 0 44px; border-radius:14px; border:1.5px solid var(--pink-300); background:var(--white); color:var(--rose-800); font-size:1.4rem; line-height:1; padding:0;}
   .st-nav.off{visibility:hidden;}
@@ -544,7 +553,7 @@
   .st-tools{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px;}
   .st-tools button, .st-tab{min-height:44px; border-radius:12px; border:1.5px solid var(--blush-100); background:var(--white); color:var(--plum-900); font-size:.8rem; font-weight:600; padding:0 2px;}
   .st-tools.off button{opacity:.5;}
-  .st-tools button[aria-pressed="true"], .st-tab.active{background:var(--rose-600); border-color:var(--rose-600); color:#fff;}
+  .st-tools button[aria-pressed="true"], .st-tab.active{background:var(--rose-700); border-color:var(--rose-700); color:#fff;}
   .st-tabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px;}
   .st-tab{font-size:.78rem; white-space:nowrap;}
   .st-tab[hidden]{display:none;}   /* (v4.22) the Space page has its own tabs (Text, Photos) instead of Images, Words */
@@ -566,7 +575,7 @@
   .st-pens{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px;}
   .st-sizes{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
   .st-pens button, .st-sizes button{min-height:44px; border-radius:12px; border:1.5px solid var(--blush-100); background:var(--white); color:var(--plum-900); font-size:.78rem; font-weight:600; padding:0 2px; white-space:nowrap;}
-  .st-pens button[aria-pressed="true"], .st-sizes button[aria-checked="true"]{background:var(--rose-600); border-color:var(--rose-600); color:#fff;}
+  .st-pens button[aria-pressed="true"], .st-sizes button[aria-checked="true"]{background:var(--rose-700); border-color:var(--rose-700); color:#fff;}
   .st-sizes .dot{display:inline-block; border-radius:50%; background:currentColor; margin-right:6px; vertical-align:middle;}
   .st-inks{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:0 2px;}
   .st-ink{min-height:44px; padding:0; border:0; background:none; display:flex; align-items:center; justify-content:center;}
@@ -578,13 +587,14 @@
     .st-pens{gap:4px;}
     .st-pens button{font-size:.7rem;}
   }
-  .st-tray{display:flex; gap:8px; align-items:center; min-height:60px; overflow-x:auto; padding:2px 2px 6px; -webkit-overflow-scrolling:touch;}
+  .st-tray{display:flex; gap:8px; align-items:center; min-height:60px; overflow-x:auto; padding:10px 2px 6px; -webkit-overflow-scrolling:touch;}
   .st-tile{position:relative; flex:0 0 52px; height:52px; border-radius:14px; border:1.5px solid var(--blush-100); background:var(--white); display:flex; align-items:center; justify-content:center; padding:4px;}
   .st-tile.wide{flex-basis:88px;}
   .st-tile canvas{width:40px; height:40px;}
   .st-tile.wide canvas{width:76px;}
   .st-tile.add{border:2px dashed var(--pink-300); font-size:1.5rem; color:var(--rose-600);}
   .st-tile .st-del{position:absolute; top:-7px; right:-7px; width:24px; height:24px; border-radius:50%; background:var(--plum-900); color:#fff; font-size:.72rem; display:flex; align-items:center; justify-content:center;}
+  .st-tile .st-del::after{content:''; position:absolute; inset:-10px;}
   .st-tile.edit, .st-tile.new-word{font-size:.72rem; font-weight:600; color:var(--rose-800);}
   .st-tile.new-word{flex-basis:88px; border:2px dashed var(--pink-300);}
   .st-words{display:flex; gap:8px; padding:6px 2px 8px;}
@@ -627,7 +637,7 @@
   /* landing gallery groups */
   .gallery-group{grid-column:1/-1; font-family:var(--font-script); font-size:1.35rem; color:var(--rose-600); margin-top:8px;}
   .frame-tab{background:var(--white); border:1.5px solid var(--blush-100); border-radius:999px; padding:8px 14px; font-size:.8rem; font-weight:600; color:var(--rose-800);}
-  .frame-tab.active{background:var(--rose-600); border-color:var(--rose-600); color:#fff;}
+  .frame-tab.active{background:var(--rose-700); border-color:var(--rose-700); color:#fff;}
   /* save as photo / animated */
   .save-as{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 6px;}
   .save-opt{display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; padding:12px 10px; border-radius:var(--radius-md); background:var(--white); border:2px solid var(--blush-100); color:var(--plum-900); box-shadow:var(--shadow-soft);}
@@ -642,7 +652,7 @@
     background:var(--white); border:1.5px solid var(--blush-100); border-radius:999px; padding:9px 15px;
     font-size:.82rem; font-weight:500; color:var(--plum-900);
   }
-  .chip.active{background:var(--rose-600); border-color:var(--rose-600); color:#fff;}
+  .chip.active{background:var(--rose-700); border-color:var(--rose-700); color:#fff;}
   /* (v4.18) Layout: Strip / Grid — under the frame tabs */
   .layout-row{justify-content:center; align-items:center; gap:8px; margin:12px 0 0;}
   .tool-panel .layout-row{justify-content:flex-start; margin:0 0 10px;}
@@ -670,7 +680,7 @@
   }
   input[type="text"], input[type="date"], select{
     width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--blush-100);
-    font-family:inherit; font-size:.95rem; background:var(--white); color:var(--plum-900); min-height:48px;
+    font-family:inherit; font-size:1rem; background:var(--white); color:var(--plum-900); min-height:48px;
   }
   select{margin-top:8px;}
   /* "Day N together": the day you got together (only shown for that date label) */
@@ -687,7 +697,8 @@
   .result-frame canvas{border-radius:16px; box-shadow:var(--shadow-pink); max-height:46vh; width:auto;}
   .result-actions{
     display:flex; flex-direction:column; gap:10px; align-items:stretch;
-    position:sticky; bottom:0; z-index:20; padding:12px 0 14px;
+    position:sticky; bottom:0; z-index:20;
+    padding:12px env(safe-area-inset-right, 0px) calc(14px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
     background:linear-gradient(to top, rgba(255,241,246,.6) 55%, rgba(255,241,246,0));
   }
   /* AGAIN · FRAME · SHARE: one row that never wraps, even at 320px */
@@ -739,12 +750,13 @@
     position:fixed; inset:0; z-index:85; display:flex; align-items:center; justify-content:center; padding:22px;
     background:rgba(59,22,38,.55);
   }
+  #codeModal{z-index:92;}   /* above design/love modals so "send as code" from Send Love sits on top */
   .code-card{background:var(--white); border-radius:var(--radius-lg); padding:26px 22px; width:100%; max-width:400px; box-shadow:0 30px 70px -20px rgba(59,22,38,.5);}
   .code-card h3{font-size:1.15rem; color:var(--plum-900); margin-bottom:6px;}
   .code-card p{font-size:.84rem; color:var(--rose-800); opacity:.8; line-height:1.5; margin-bottom:14px;}
   .code-card textarea{
     width:100%; border-radius:12px; border:1.5px solid var(--blush-100); padding:12px 14px; font-family:inherit;
-    font-size:.82rem; resize:vertical; background:var(--blush-50); color:var(--plum-900); word-break:break-all;
+    font-size:1rem; resize:vertical; background:var(--blush-50); color:var(--plum-900); word-break:break-all;
   }
   /* ✕ in the corner of every pop-up: closes it with the answer that changes nothing */
   .code-card, .welcome-card{position:relative;}
@@ -761,9 +773,9 @@
     border-radius:999px; border:1.5px solid var(--pink-300); background:var(--white); color:var(--rose-800);
     font-size:.78rem; font-weight:600; box-shadow:var(--shadow-soft);}
   .zoom-btn.inside{left:auto; right:6px;}   /* (v4.18) no room beside a wide grid preview: on its corner instead */
-  .zoom-modal{overflow-y:auto; align-items:flex-start; padding:62px 16px 28px;}
+  .zoom-modal{z-index:93; overflow-y:auto; align-items:flex-start; padding:calc(62px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));}
   .zoom-modal canvas{width:min(100%, 440px); height:auto; margin:0 auto; border-radius:14px; box-shadow:0 30px 70px -20px rgba(59,22,38,.5);}
-  .zoom-x{position:fixed; top:calc(env(safe-area-inset-top, 0px) + 10px); right:10px; z-index:1; background:var(--white); box-shadow:var(--shadow-soft);}
+  .zoom-x{position:fixed; top:calc(env(safe-area-inset-top, 0px) + 10px); right:calc(10px + env(safe-area-inset-right, 0px)); z-index:1; background:var(--white); box-shadow:var(--shadow-soft);}
   /* "a new version is here" — floats over the top bar, so it never pushes or covers the page's own buttons */
   .update-bar{
     position:fixed; z-index:45; top:calc(env(safe-area-inset-top, 0px) + 10px); left:10px; right:10px;
@@ -772,7 +784,7 @@
     color:var(--rose-800); font-size:.82rem; line-height:1.3;
   }
   .update-text{flex:1; min-width:0; font-weight:500;}
-  .update-go{flex:none; border:none; border-radius:999px; background:var(--rose-600); color:#fff; font-weight:600;
+  .update-go{flex:none; border:none; border-radius:999px; background:var(--rose-700); color:#fff; font-weight:600;
     font-size:.74rem; letter-spacing:.04em; padding:0 14px; min-height:42px;}
   .update-bar .x-btn{position:static; flex:none; width:42px; height:42px;}
   /* photo codes: side by side or stacked */
@@ -798,6 +810,7 @@
     padding:9px 11px; margin:12px 0 0; line-height:1.45; text-align:left;}
   #sendLoveMode{margin-top:4px;}
   .love-under{font-size:.74rem; color:var(--rose-800); opacity:.85; margin:-4px 0 10px;}
+  #loveLinkOverlay{z-index:94;}   /* above open editors, album, modals, and zoom view */
   #loveLinkOverlay .btn-ghost{margin-top:2px;}
   #loveLinkOverlay .btn-text{display:block; margin:4px auto 0;}
   #loveLinkOverlay .btn-primary + .btn-ghost{margin-top:0;}
@@ -834,15 +847,16 @@
   .live-status{text-align:center; font-size:.88rem; color:var(--rose-800); margin-top:14px; min-height:1.3em;}
   .live-error{
     margin-top:16px; padding:12px 14px; border-radius:12px; text-align:center; font-size:.85rem; line-height:1.5;
-    background:var(--white); border:1.5px solid var(--rose-600); color:var(--rose-600);
+    background:var(--white); border:1.5px solid var(--rose-600); color:var(--rose-700);
   }
   .live-tiles{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;}
   .live-tile{position:relative; aspect-ratio:1; border-radius:18px; overflow:hidden; background:var(--plum-900); box-shadow:var(--shadow-pink);}
   .live-tile video{width:100%; height:100%; object-fit:cover;}
   .live-tile video.mirror{transform:scaleX(-1);}
   .live-tag{position:absolute; left:8px; bottom:8px; background:rgba(59,22,38,.55); color:#fff; font-size:.72rem; font-weight:600; padding:4px 10px; border-radius:999px;}
-  .live-unmute{position:absolute; right:8px; top:8px; border:none; border-radius:999px; padding:6px 10px; font-size:.72rem; font-weight:600; background:#fff; color:var(--rose-800);}
-  .live-tiles .countdown, .live-tiles .flash{z-index:2; border-radius:18px;}
+  .live-unmute{position:absolute; right:8px; top:8px; min-height:42px; border:none; border-radius:999px; padding:8px 12px; font-size:.72rem; font-weight:600; background:#fff; color:var(--rose-800);}
+  .live-tiles .flash{z-index:6; border-radius:18px;}
+  .live-tiles .countdown{z-index:7; border-radius:18px;}
   .live-rounds{justify-content:center; margin-top:14px;}
   .live-leave{text-align:center; margin-top:14px;}
   .live-tips{background:var(--white); border-radius:14px; padding:10px 14px 2px; margin:16px 0 0; box-shadow:var(--shadow-soft); font-size:.8rem; line-height:1.45; color:var(--plum-900);}
@@ -857,7 +871,7 @@
   .inapp-title{font-weight:600;}
   .inapp-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
   .inapp-actions .btn{flex:1; min-width:130px; min-height:44px; padding:10px 12px; font-size:.78rem; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;}
-  .inapp-close{position:absolute; top:4px; right:4px; width:40px; height:40px; border:none; background:none; color:#5C3A06; font-size:1.3rem; line-height:1;}
+  .inapp-close{position:absolute; top:4px; right:4px; width:42px; height:42px; border:none; background:none; color:#5C3A06; font-size:1.3rem; line-height:1;}
   .welcome-card .inapp{margin:14px 0 4px; padding-right:14px;}
   /* letter limit for your text on custom frames with images in the bottom corners */
   .text-limit{font-size:.78rem; color:var(--rose-800); margin-top:6px; line-height:1.4;}
@@ -866,8 +880,8 @@
   /* Together (both of you in one photo) vs Separate */
   .live-mode-row{display:flex; gap:8px; align-items:center; margin:2px 0 8px;}
   .live-mode{flex:1; display:flex; background:var(--white); border-radius:999px; padding:4px; box-shadow:var(--shadow-soft);}
-  .live-mode button{flex:1; min-height:40px; border:none; background:none; border-radius:999px; font-weight:600; font-size:.82rem; color:var(--rose-800);}
-  .live-mode button.active{background:var(--rose-600); color:#fff;}
+  .live-mode button{flex:1; min-height:42px; border:none; background:none; border-radius:999px; font-weight:600; font-size:.82rem; color:var(--rose-800);}
+  .live-mode button.active{background:var(--rose-700); color:#fff;}
   .live-mode button[disabled]:not(.active){opacity:.45;}
   .live-more{flex:none; min-height:44px; padding:0 8px; border:none; background:none; color:var(--rose-800);
     font-size:.76rem; font-weight:600; text-decoration:underline; text-underline-offset:3px;}
@@ -901,7 +915,7 @@
     padding:6px 12px; border-radius:12px; background:rgba(255,255,255,.95); color:var(--plum-900);
     font-size:.74rem; line-height:1.35; text-align:center; pointer-events:none;
   }
-  .duo-pose b{display:block; color:var(--rose-600); font-size:.86rem;}
+  .duo-pose b{display:block; color:var(--rose-700); font-size:.86rem;}
   /* different versions on the two phones (v4.11): a card over the camera, so the heart never moves */
   .live-ver{
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5; width:88%; max-width:320px;
@@ -915,7 +929,7 @@
   .live-newer{margin-top:16px; padding:14px; border-radius:14px; background:var(--white); box-shadow:var(--shadow-soft);
     text-align:center; font-size:.85rem; line-height:1.5; color:var(--plum-900);}
   .live-newer p{margin:0 0 10px;}
-  .live-newer .live-newer-title{font-weight:600; color:var(--rose-600); margin-bottom:4px;}
+  .live-newer .live-newer-title{font-weight:600; color:var(--rose-700); margin-bottom:4px;}
   /* Together: "1 2 3 4 shots · Poses" fits one row on a 360px phone, so the heart stays on screen */
   .live-rounds.duo-row{gap:4px;}
   .live-rounds .chip-label{align-self:center; font-size:.8rem; font-weight:600; color:var(--rose-800); margin:0 4px 0 2px;}
@@ -933,8 +947,8 @@
   .duo-help-card .btn{margin-top:8px; min-height:48px; font-size:.84rem;}
   .pose-card-wrap{max-width:440px;}
   .pose-modes{display:flex; background:var(--blush-100); border-radius:999px; padding:3px; margin:6px 0 6px;}
-  .pose-modes button{flex:1; min-height:40px; border:none; background:none; border-radius:999px; font-weight:600; font-size:.74rem; color:var(--rose-800);}
-  .pose-modes button.active{background:var(--rose-600); color:#fff;}
+  .pose-modes button{flex:1; min-height:42px; border:none; background:none; border-radius:999px; font-weight:600; font-size:.74rem; color:var(--rose-800);}
+  .pose-modes button.active{background:var(--rose-700); color:#fff;}
   .code-card .pose-hint{font-size:.76rem; margin:0 0 8px;}
   .pose-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; max-height:44vh; overflow-y:auto; padding:2px; -webkit-overflow-scrolling:touch;}
   .pose-item{position:relative; text-align:left; border:2px solid var(--blush-100); background:var(--blush-50); border-radius:12px; padding:8px; color:var(--plum-900); font-family:inherit;}
@@ -991,6 +1005,22 @@
   .print-link{display:block; margin:10px auto 0; min-height:44px;}
   .print-modal{overflow-y:auto;}
   .print-modal .code-card{margin:auto;}
+  /* (v4.25) "Report a problem": above every other pop-up (it can open from a message shown over one) */
+  .report-modal{z-index:96; overflow-y:auto;}
+  .report-modal .code-card{margin:auto;}
+  .report-label{display:block; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--rose-800); margin:12px 0 6px;}
+  .code-card .report-msg{min-height:96px; word-break:normal; font-size:1rem;}   /* 16px: iPhones don't zoom in on it */
+  .report-contact{width:100%; min-height:44px; border-radius:999px; border:1.5px solid var(--blush-100); background:var(--blush-50);
+    padding:0 16px; font-family:inherit; font-size:1rem; color:var(--plum-900);}
+  .report-check{display:flex; align-items:center; gap:10px; min-height:44px; margin-top:8px; font-size:.84rem; color:var(--plum-900);}
+  .report-check input{width:20px; height:20px; accent-color:var(--rose-600); flex:none;}
+  .report-see{min-height:42px; padding:6px 0; font-size:.78rem;}
+  .report-tech{white-space:pre-wrap; word-break:break-word; background:var(--blush-50); border:1px dashed var(--pink-300); border-radius:12px;
+    padding:10px 12px; font-family:Consolas, 'Courier New', monospace; font-size:.68rem; line-height:1.5; color:var(--plum-900);
+    max-height:180px; overflow:auto; margin:4px 0 0;}
+  .code-card .report-err{color:#B42318; font-weight:600; opacity:1; margin:10px 0 0;}
+  .code-card .report-small{font-size:.72rem; text-align:center; margin:10px 0 0;}
+  .report-modal .btn-primary{margin-top:14px;}
   .print-sizes{display:flex; gap:10px; margin:0 0 12px;}
   .print-sizes .save-opt{flex:1; min-height:64px;}
   .print-preview{display:flex; justify-content:center; margin:0 0 10px;}
@@ -1020,9 +1050,9 @@
 
   /* ---------- MY ALBUM (v4.19) ----------
      Full-screen pages over the home page or the result page: the album (grouped by month), "Recently
-     deleted", and one memory big. Above the result page's pop-ups (85), below a partner's design (90),
-     the toast (90) and "are you sure?" (95). */
-  .al-count{display:inline-block; min-width:24px; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--blush-100); color:var(--rose-600); font-size:.8rem; line-height:1.5;}
+     deleted", and one memory big. Above base pop-ups (85), below a partner's design (90),
+     "are you sure?" (95), and toast (110). */
+  .al-count{display:inline-block; min-width:24px; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--blush-100); color:var(--rose-700); font-size:.8rem; line-height:1.5;}
   .al-pill{display:flex; align-items:center; gap:8px; width:max-content; max-width:100%; min-height:44px; margin:8px auto 0; padding:4px 5px 4px 14px;
     border-radius:999px; border:1px solid var(--pink-200); background:var(--white); color:var(--rose-800); font-size:.78rem; font-weight:500; box-shadow:var(--shadow-soft);}
   .al-pill b{padding:8px 12px; border-radius:999px; background:var(--blush-100); font-size:.72rem; font-weight:700; letter-spacing:.04em; white-space:nowrap;}
@@ -1031,11 +1061,11 @@
   .album-view.al-layer{z-index:87;}
   #holdModal.over-album{z-index:89;}   /* "press and hold to save" from a memory in the album */
   .al-inner{max-width:640px; min-height:100%; margin:0 auto; padding:0 16px 18px; display:flex; flex-direction:column;}
-  .al-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:10px; padding:10px 0 6px; background:var(--blush-50);}
+  .al-head{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) 6px env(safe-area-inset-left, 0px); background:var(--blush-50);}
   .al-head h3{flex:1; min-width:0; font-size:1.25rem; color:var(--rose-800); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .al-info, .al-explain{font-size:.76rem; color:var(--rose-800); opacity:.9; line-height:1.45; margin:0 0 4px;}
   .al-explain{background:rgba(255,255,255,.75); border-radius:12px; padding:8px 12px; margin:2px 0 12px; opacity:1;}
-  .al-month{font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--rose-600); margin:14px 2px 6px;}
+  .al-month{font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--rose-700); margin:14px 2px 6px;}
   .al-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
   @media (min-width:560px){ .al-grid{grid-template-columns:repeat(4, minmax(0,1fr));} }
   .al-tile{position:relative; display:block; width:100%; aspect-ratio:1 / 1; padding:0; border:none; border-radius:12px; overflow:hidden;
@@ -1044,7 +1074,7 @@
   .al-love{position:absolute; left:5px; bottom:5px; min-width:22px; height:20px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.92);
     color:var(--rose-600); font-size:.74rem; font-weight:700; line-height:20px; text-align:center; pointer-events:none;}
   .al-empty{text-align:center; font-size:.85rem; color:var(--rose-800); line-height:1.6; margin:28px 0 8px;}
-  .al-foot{margin-top:auto; padding-top:18px; display:flex; flex-direction:column; gap:6px;}
+  .al-foot{margin-top:auto; padding:18px env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); display:flex; flex-direction:column; gap:6px;}
   .al-two{display:flex; gap:8px;}
   .al-two .btn{flex:1 1 0; min-width:0; min-height:44px; padding:10px 8px; font-size:.76rem; white-space:nowrap;}
   .al-foot > .btn{min-height:44px; padding:10px 16px; font-size:.8rem;}
@@ -1061,7 +1091,7 @@
   .al-xmini{flex:0 0 44px; width:44px; height:44px; padding:0; border-radius:50%; border:1.5px solid #F3C1C6; background:var(--white); color:#B3261E; font-size:.9rem;}
   /* one memory: the picture fills the space between the top bar and the buttons; tap it for full size */
   .al-viewer{display:flex; flex-direction:column;}   /* (it scrolls only on very short screens, e.g. a phone held sideways) */
-  .alv-head{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:640px; margin:0 auto; padding:10px 16px 4px;}
+  .alv-head{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:640px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 4px calc(16px + env(safe-area-inset-left, 0px));}
   .alv-pos{font-size:.82rem; font-weight:600; color:var(--rose-800);}
   .alv-gap{width:44px;}
   .alv-wrap{position:relative; flex:1 1 auto; width:100%; max-width:760px; min-height:140px; margin:4px auto;}   /* (laptops: the arrows stay near the picture) */
@@ -1077,18 +1107,19 @@
   .alv-info{text-align:center; font-size:.8rem; line-height:1.5; color:var(--plum-900); padding:2px 16px;}
   .alv-info b{color:var(--rose-800);}
   .alv-love{color:var(--rose-600); font-weight:700;}
-  .alv-btns{display:flex; flex-direction:column; gap:8px; width:100%; max-width:480px; margin:0 auto; padding:6px 16px 14px;}
+  .alv-btns{display:flex; flex-direction:column; gap:8px; width:100%; max-width:480px; margin:0 auto; padding:6px calc(16px + env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));}
   .alv-btns > .btn{min-height:48px; padding:12px 16px;}
 
   /* toast */
   .toast{
-    position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); background:var(--plum-900); color:#fff;
-    padding:13px 22px; border-radius:999px; font-size:.86rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:90;
+    position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom, 0px)); transform:translate(-50%,20px); background:var(--plum-900); color:#fff;
+    padding:13px 22px; border-radius:999px; font-size:.86rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:110;
     box-shadow:0 14px 30px -10px rgba(0,0,0,.4);
+    width:max-content; max-width:calc(100vw - 32px); text-align:center;   /* (v4.25) as wide as it needs, not half the screen */
   }
   .toast.show{opacity:1; transform:translate(-50%,0);}
   .toast.has-act{pointer-events:auto;}   /* a toast with a button (UNDO) can be tapped */
-  .toast-act{margin-left:12px; min-height:36px; padding:4px 6px; background:none; border:none; color:#fff; font-weight:700; text-decoration:underline; font-size:.86rem;}
+  .toast-act{margin-left:12px; min-height:42px; padding:4px 6px; background:none; border:none; color:#fff; font-weight:700; text-decoration:underline; font-size:.86rem;}
 
   /* transition message overlay inside camera step */
   .transition-msg{
@@ -1101,6 +1132,7 @@
 
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 </style>
+</head><body>
 
 <div class="app" id="app" data-view="landing">
 
@@ -1224,6 +1256,25 @@
       </div>
       <div class="print-preview"><canvas id="printCanvas" width="10" height="10" aria-label="Print preview"></canvas></div>
       <button class="btn btn-primary btn-block" id="printGo">DOWNLOAD FOR PRINT ♡</button>
+    </div>
+  </div>
+
+  <!-- (v4.25) "Report a problem": what you write (+ technical info if you allow it) goes to our own little server -->
+  <div class="code-modal report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+    <div class="code-card">
+      <button type="button" class="x-btn" id="reportX" aria-label="Close">✕</button>
+      <h3 id="reportTitle">Report a problem</h3>
+      <p>Something not working? Tell us what happened ♡</p>
+      <label class="report-label" for="reportMsg">What happened?</label>
+      <textarea class="report-msg" id="reportMsg" maxlength="1000" rows="4" placeholder="e.g. the video didn't save after I tapped DOWNLOAD"></textarea>
+      <label class="report-label" for="reportContact">How can we reach you? (optional)</label>
+      <input type="text" class="report-contact" id="reportContact" maxlength="120" placeholder="Email or Instagram" autocomplete="off">
+      <label class="report-check"><input type="checkbox" id="reportTech" checked><span>Include technical info</span></label>
+      <button type="button" class="btn-text report-see" id="reportSee" aria-expanded="false" aria-controls="reportTechText">see what's sent</button>
+      <pre class="report-tech" id="reportTechText" hidden></pre>
+      <p class="report-err" id="reportErr" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" id="reportSend">SEND REPORT ♡</button>
+      <p class="report-small">Goes to our own little server · never your photos</p>
     </div>
   </div>
   <input type="file" id="cfImportInput" accept=".json,application/json" class="sr-only" tabindex="-1" aria-hidden="true">
@@ -1614,13 +1665,14 @@
           <li>Send to my love as a link: your photos and design are locked (encrypted) on your device first. Our Cloudflare storage keeps only the locked copy for 3 days, then deletes it. The key is inside the link itself, so anyone with the link can open it. Only send it to your love.</li>
           <li>A photo file or code contains your photos, so only send it to your love.</li>
           <li>My album lives only in this browser on this device. Clearing the browser's data deletes it. BACKUP ALBUM saves a copy.</li>
+          <li id="reportNote" hidden>Report a problem sends only what you write and, if you allow it, some technical info (version, browser, screen, recent errors) to our own little server. Never your photos.</li>
           <li id="visitsNote" hidden>We count visits with Cloudflare Web Analytics, so we know how many people use the booth. Cloudflare says it doesn't collect personal data, and it never sees your photos.</li>
           <li>The letters come from Google Fonts, so Google can see that this page was opened.</li>
         </ul>
       </details>
     </section>
 
-    <footer class="site-footer">♡ Our Booth · free, no login, made for two. <a class="foot-support js-support" id="footSupport" href="#" target="_blank" rel="noopener" hidden>Support Our Booth ♡</a> <span class="app-version" title="Version of this page. If it looks old, reload">v4.23.1</span></footer>
+    <footer class="site-footer">♡ Our Booth · free, no login, made for two. <a class="foot-support js-support" id="footSupport" href="#" target="_blank" rel="noopener" hidden>Support Our Booth ♡</a> <button type="button" class="foot-report" id="footReport" hidden>Report a problem</button> <span class="app-version" title="Version of this page. If it looks old, reload">v4.25</span></footer>
   </main>
 
   <!-- ============ APP FLOW ============ -->
@@ -1775,7 +1827,7 @@
             <div class="live-code" id="liveCode">------</div>
             <button class="btn btn-primary btn-block" id="liveShareBtn">SEND INVITE LINK ♡</button>
           </div>
-          <p class="live-status" id="liveWaitStatus">Waiting for your love to join…</p>
+          <p class="live-status" id="liveWaitStatus" aria-live="polite">Waiting for your love to join…</p>
         </div>
 
         <p class="live-error" id="liveError" role="alert" hidden></p>
@@ -1813,7 +1865,7 @@
             <div class="countdown" id="liveCountdown" aria-live="polite"></div>
             <div class="flash" id="liveFlash" aria-hidden="true"></div>
           </div>
-          <p class="live-status" id="liveStatus"></p>
+          <p class="live-status" id="liveStatus" aria-live="polite"></p>
           <div class="chip-row live-rounds" id="liveRounds" role="group" aria-label="How many photos"></div>
           <div class="camera-controls">
             <button class="icon-btn" id="liveSwitchBtn" aria-label="Switch camera">↻</button>
@@ -1891,8 +1943,10 @@
                 <p class="space-label">Extra space</p>
                 <div class="chip-row space-row" id="spaceRow" role="group" aria-label="Extra space"></div>
               </div>
+              <!-- (v4.24) so the choice never just "disappears": custom frames are the only ones without the space -->
+              <p class="space-note" id="spaceNa" hidden>Extra space isn't on custom frames yet. Pick another frame to use it ♡</p>
               <input type="text" id="customText" maxlength="40" placeholder="Forever &amp; Always" aria-label="Your text" aria-describedby="textLimit">
-              <p class="text-limit" id="textLimit" hidden></p>
+              <p class="text-limit" id="textLimit" aria-live="polite" hidden></p>
               <div class="space-more" id="spaceMore" hidden>
                 <p class="space-note">Your text sits big in the space ♡</p>
                 <p class="space-label">Words style</p>
@@ -2272,7 +2326,7 @@
   }
   $('updateGo').addEventListener('click', function(){
     // ?v=… fetches the new page past every cache; "leaving" skips the "Leave site?" box
-    function go(){ leaving = true; location.replace(location.pathname + '?v=' + update.found.replace(/[^0-9]/g, '')); }
+    function go(){ leaving = true; location.replace(location.pathname + '?v=' + update.found.replace(/^v/i, '').replace(/[^0-9.]/g, '').replace(/\./g, '_')); }
     showToast('Refreshing… ♡');
     // your photos come back with "Continue your last photos?"
     if(state.shots.length && !session.pending) saveSession().then(go, go); else go();
@@ -2315,9 +2369,48 @@
     r = clamp(r,0,255); g = clamp(g,0,255); b = clamp(b,0,255);
     return '#' + (0x1000000 + r*0x10000 + g*0x100 + b).toString(16).slice(1);
   }
+  /* (v4.25) recent problems on THIS device, for "Report a problem": script errors of this page and our own
+     "Couldn't …" messages. Kept in this tab only (sessionStorage, so a reload keeps them); they leave the device
+     only inside a report the person sends themselves. */
+  var errLog = (function(){
+    try{
+      var a = JSON.parse(sessionStorage.getItem('oob-errlog') || '[]');
+      if(!Array.isArray(a)) return [];
+      return a.filter(function(x){ return x && typeof x.m === 'string' && typeof x.t === 'number' && isFinite(x.t); })
+        .map(function(x){ return {t:x.t, m:x.m.slice(0, 160), at:typeof x.at === 'string' ? x.at.slice(0, 24) : ''}; })
+        .slice(-8);
+    }catch(e){ return []; }
+  })();
+  function logProblem(m, at){
+    m = String(m || '')
+      .replace(/https?:\/\/[^\s"'<>?#]+[?#][^\s"'<>]*/gi, function(u){ return u.split(/[?#]/)[0]; })
+      .replace(/#[^\s"'<>)]+/g, '#[redacted]')
+      .replace(/\?[^\s"'<>)=]+=[^\s"'<>)]*/g, '?[redacted]')
+      .replace(/\s+/g, ' ').trim().slice(0, 160);
+    if(!m) return;
+    errLog.push({t:Date.now(), m:m, at:at || ''});
+    if(errLog.length > 8) errLog.splice(0, errLog.length - 8);
+    try{ sessionStorage.setItem('oob-errlog', JSON.stringify(errLog)); }catch(e){}
+  }
+  window.addEventListener('error', function(e){
+    if(!e || !e.message || e.message === 'Script error.') return;   // (other sites' scripts tell us nothing)
+    var page = location.href.split(/[?#]/)[0];
+    if(e.filename && e.filename.split(/[?#]/)[0] !== page) return;   // e.g. a browser extension
+    logProblem(e.message, e.lineno ? e.lineno + ':' + (e.colno || 0) : '');
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e && e.reason, name = r && r.name;
+    if(name === 'AbortError' || name === 'NotAllowedError') return;   // a closed share menu and the like
+    logProblem('promise: ' + (r && r.message ? r.message : String(r)));
+  });
   // action (optional): {label, fn} — a button in the toast, e.g. UNDO
+  // (v4.25) a "Couldn't …" message without a button of its own gets REPORT (when reports are switched on)
   function showToast(msg, action){
     var t = $('toast'); t.textContent = msg;
+    if(/^(?:Couldn't |We couldn't |Something went wrong|That file )/.test(msg)){
+      logProblem('message: ' + msg);
+      if(!action && reportOn()) action = {label:'REPORT', fn:function(){ openReport(); }};
+    }
     showToast.last = {msg:msg, at:Date.now()};   // (v4.19) the album's note must not cover a message shown after your tap
     if(action){
       var b = document.createElement('button');
@@ -2433,7 +2526,7 @@
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   Array.prototype.forEach.call(document.querySelectorAll('.nav-links a'), function(a){
-    a.addEventListener('click', function(){ $('navLinks').classList.remove('open'); });
+    a.addEventListener('click', function(){ $('navLinks').classList.remove('open'); $('hamburger').setAttribute('aria-expanded', 'false'); });
   });
   $('startBtn').addEventListener('click', function(){ offerSavedThen(enterApp); });
   // the brand link leaves the app; ask first if there are photos that would be lost
@@ -2721,6 +2814,7 @@
   function syncSpaceUI(){
     var t = templateById(state.templateId), can = canSpace(t), on = can && state.space !== 'none';
     $('spacePick').hidden = !can;
+    $('spaceNa').hidden = can || !t || !t.custom;
     $('spaceMore').hidden = !on;
     Array.prototype.forEach.call($('spaceRow').children, function(b){
       var yes = b.dataset.space === state.space;
@@ -2752,7 +2846,7 @@
   function noteNoSpace(shown){
     var t = templateById(state.templateId);
     if(shown || state.space === 'none' || canSpace(t) || state.currentStep !== 'customize') return;
-    showToast(t.tab === 'plain' ? t.name + ' keeps its own layout ♡' : 'Extra space is for Plain frames for now ♡');
+    showToast(t.custom ? "Extra space isn't on custom frames yet ♡" : t.name + ' keeps its own layout ♡');
   }
   function showFrameTab(tabId){
     syncMoments();
@@ -3055,45 +3149,43 @@
     if(e.state === null && /(?:^|[#&])(?:love|room)=/.test(location.hash)){ history.replaceState(currentEntry(), ''); return; }
     var s = e.state || {};
     if(afterBack){ var fn = afterBack; afterBack = null; fn(); return; }   // our own step towards home
-    if(albumOpen()){   // (v4.19) back in the album: one layer closes (a question, the memory, the trash, the album)
-      albumBack();
-      history.pushState(currentEntry(), '');
-      return;
-    }
-    if(!$('cfEditor').hidden){   // back while editing a custom frame just closes the editor
-      closeCfEditor();
-      history.pushState(currentEntry(), '');
-      return;
-    }
-    if(st.open && $('confirmModal').hidden){   // back in the sticker studio = DONE (your stickers stay)
-      if(st.draw) finishDrawing();             // (drawing: = ✓ DONE — the drawing becomes a sticker, you stay)
+    // strict z-index order, highest first
+    if(closeReport()){ history.pushState(currentEntry(), ''); return; }   // (v4.25) #reportModal (96)
+    if(!$('confirmModal').hidden){ closeConfirm(null); history.pushState(currentEntry(), ''); return; }   // #confirmModal (95)
+    if($('loveLinkOverlay').classList.contains('show')){ closeLoveLink(); history.pushState(currentEntry(), ''); return; }   // #loveLinkOverlay (94)
+    if(!$('zoomModal').hidden){ closeZoom(); history.pushState(currentEntry(), ''); return; }   // #zoomModal (93)
+    if(!$('codeModal').hidden){ closeCodeModal(); history.pushState(currentEntry(), ''); return; }   // #codeModal (92)
+    if(!$('designModal').hidden){ history.pushState(currentEntry(), ''); return; }   // #designModal (90): answer your love first
+    if(!$('sendLoveModal').hidden){ closeSendLove(); history.pushState(currentEntry(), ''); return; }   // #sendLoveModal (90)
+    if(!$('openLoveModal').hidden){ closeOpenLove(); history.pushState(currentEntry(), ''); return; }   // #openLoveModal (90)
+    if(!$('holdModal').hidden && $('holdModal').classList.contains('over-album')){ closeHoldSheet(); history.pushState(currentEntry(), ''); return; }   // #holdModal.over-album (89)
+    if(!$('cfEditor').hidden){ closeCfEditor(); history.pushState(currentEntry(), ''); return; }   // #cfEditor (88)
+    if(st.open){   // #stEditor (88): back = DONE (your stickers stay)
+      if(st.draw) finishDrawing();             // (drawing: = ✓ DONE, the drawing becomes a sticker, you stay)
       else closeStudio();
       history.pushState(currentEntry(), '');
       return;
     }
-    closeCodeModal();   // back button should close an open code box, not leave it floating over another step
-    // back on the home page while a welcome card is up: the card just closes (like its ✕)
+    if(albumOpen()){   // (v4.19) #albumViewer / #albumTrash (87), #albumView (86)
+      albumBack();
+      history.pushState(currentEntry(), '');
+      return;
+    }
+    // back on the home page while a welcome/resume card is up (80): the card just closes (like its ✕)
     if(s.guard && closeLandingCard()){ history.pushState(currentEntry(), ''); return; }
-    // (v4.16) a love link's card over the app (the link was tapped while the booth was open): it closes too
-    if($('loveLinkOverlay').classList.contains('show')){ closeLoveLink(); history.pushState(currentEntry(), ''); return; }
     if(s.guard){ askToLeave(); return; }
     if($('app').dataset.view !== 'app'){
       if(s.app) history.replaceState({pid:PAGE_ID, view:'landing'}, '');   // "forward" onto an old app entry
       return;
     }
     if(s.app) return;
-    // back inside the app: an open question just closes first
-    if(!$('confirmModal').hidden){ closeConfirm(null); history.pushState(appEntry(), ''); return; }
+    // back inside the app: base sheets (85)
     if(!$('backModal').hidden){ closeBackChooser(); history.pushState(appEntry(), ''); return; }
     if(!$('holdModal').hidden){ closeHoldSheet(); history.pushState(appEntry(), ''); return; }
     if(!$('printModal').hidden){ closePrintSheet(); history.pushState(appEntry(), ''); return; }
-    if(!$('zoomModal').hidden){ closeZoom(); history.pushState(appEntry(), ''); return; }
     if(!$('duoHelp').hidden){ closeDuoHelp(); history.pushState(appEntry(), ''); return; }
     if(!$('poseSheet').hidden){ closePoseSheet(); history.pushState(appEntry(), ''); return; }
     if(!$('idolSheet').hidden){ closeIdolSheet(); history.pushState(appEntry(), ''); return; }
-    if(!$('sendLoveModal').hidden){ closeSendLove(); history.pushState(appEntry(), ''); return; }
-    if(!$('openLoveModal').hidden){ closeOpenLove(); history.pushState(appEntry(), ''); return; }
-    if(!$('designModal').hidden){ history.pushState(appEntry(), ''); return; }   // answer your love first
     stepBack(true);
   });
   // one page back from where you are. popped: the phone's back button already took our app entry away
@@ -3178,20 +3270,26 @@
   $('confirmX').addEventListener('click', function(){ closeConfirm(false); });   // ✕ = the safe answer (STAY / KEEP / CANCEL)
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
-    if(!$('confirmModal').hidden) closeConfirm(false);
-    else if(!$('backModal').hidden) closeBackChooser();
+    // strict z-index order, highest first
+    if(closeReport()) return;   // #reportModal (96)
+    if(!$('confirmModal').hidden) closeConfirm(false);   // #confirmModal (95)
+    else if($('loveLinkOverlay').classList.contains('show')) closeLoveLink();   // #loveLinkOverlay (94)
+    else if(!$('zoomModal').hidden) closeZoom();   // #zoomModal (93)
+    else if(!$('codeModal').hidden) closeCodeModal();   // #codeModal (92)
+    else if(!$('designModal').hidden) return;   // #designModal (90): answer your love first
+    else if(!$('sendLoveModal').hidden) closeSendLove();   // #sendLoveModal (90)
+    else if(!$('openLoveModal').hidden) closeOpenLove();   // #openLoveModal (90)
+    else if(!$('holdModal').hidden && $('holdModal').classList.contains('over-album')) closeHoldSheet();   // #holdModal.over-album (89)
+    else if(st.open){ if(st.draw) finishDrawing(); else if(st.sel){ st.sel = null; syncStudioUI(); } else closeStudio(); }   // #stEditor (88)
+    else if(!$('cfEditor').hidden) closeCfEditor();   // #cfEditor (88)
+    else if(albumOpen()) albumBack();   // #albumViewer / #albumTrash (87), #albumView (86)
+    else if(!$('backModal').hidden) closeBackChooser();   // base sheets (85)
     else if(!$('holdModal').hidden) closeHoldSheet();
-    else if(albumOpen()) albumBack();   // (v4.19)
     else if(!$('printModal').hidden) closePrintSheet();
-    else if(!$('zoomModal').hidden) closeZoom();
     else if(!$('duoHelp').hidden) closeDuoHelp();
     else if(!$('poseSheet').hidden) closePoseSheet();
     else if(!$('idolSheet').hidden) closeIdolSheet();
-    else if(!$('sendLoveModal').hidden) closeSendLove();
-    else if(!$('openLoveModal').hidden) closeOpenLove();
-    else if(st.open){ if(st.draw) finishDrawing(); else if(st.sel){ st.sel = null; syncStudioUI(); } else closeStudio(); }   // first finish drawing / let go of the chosen sticker
-    else if(!$('cfEditor').hidden) closeCfEditor();
-    else closeLandingCard();
+    else closeLandingCard();   // landing cards (80)
   });
 
   /* ---- keyboard: Tab stays inside an open pop-up ----
@@ -3381,6 +3479,7 @@
   });
   (function initMuteBtn(){
     $('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+    $('muteBtn').setAttribute('aria-label', state.muted ? 'Unmute shutter sound' : 'Mute shutter sound');
   })();
 
   // iPhones only allow sound that was started by a tap. The countdown plays the click seconds later,
@@ -3687,7 +3786,7 @@
     var pieces = code.slice(start + 4).split('|').map(function(p){
       var m = p.match(/^[A-Za-z0-9+\/]+={0,2}/);
       return m ? m[0] : '';
-    }).filter(function(p){ return p.length > 100; });
+    }).filter(function(p){ return p.length > 100; }).slice(0, MAX_SHOTS);
     if(!pieces.length) return Promise.reject(new Error('empty'));
     return Promise.all(pieces.map(function(b64){
       return new Promise(function(resolve, reject){
@@ -3863,9 +3962,6 @@
   $('codeCancel').addEventListener('click', closeCodeModal);
   $('codeX').addEventListener('click', closeCodeModal);
   $('codeModal').addEventListener('click', function(e){ if(e.target === this) closeCodeModal(); });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && !$('codeModal').hidden) closeCodeModal();
-  });
   $('codeApply').addEventListener('click', function(){
     if(codeModalMode !== 'paste'){ closeCodeModal(); return; }
     var raw = $('codeInput').value;
@@ -4102,7 +4198,7 @@
       if(!paceFrame(pacer, now)){ fx.raf = requestAnimationFrame(tick); return; }
       var dt = Math.min(motion.lite ? 0.1 : 0.05, (now - fx.last)/1000);   // cap dt so a hidden tab doesn't teleport particles
       fx.last = now;
-      var dpr = window.devicePixelRatio || 1;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var cw = Math.round(fxCanvas.clientWidth*dpr), ch = Math.round(fxCanvas.clientHeight*dpr);
       if(fxCanvas.width !== cw || fxCanvas.height !== ch){ fxCanvas.width = cw; fxCanvas.height = ch; }
       var ctx = fxCanvas.getContext('2d');
@@ -4158,14 +4254,17 @@
   function getIceServers(){
     if(!TURN_URL || !window.fetch) return Promise.resolve(ICE_SERVERS);
     if(iceCache && Date.now() < iceCache.until) return Promise.resolve(iceCache.servers);
-    var timer, gaveUp = new Promise(function(resolve){ timer = setTimeout(function(){ resolve(null); }, 5000); });
-    var ask = fetch(TURN_URL, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer, gaveUp = new Promise(function(resolve){ timer = setTimeout(function(){ if(ctl) ctl.abort(); resolve(null); }, 5000); });
+    var opts = {cache:'no-store'};
+    if(ctl) opts.signal = ctl.signal;
+    var ask = fetch(TURN_URL, opts).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
     return Promise.race([ask, gaveUp]).then(function(data){
       clearTimeout(timer);
       var relay = cleanIce(data && data.iceServers);
       if(!relay.length) return ICE_SERVERS;
       var servers = ICE_SERVERS.concat(relay);
-      iceCache = {servers:servers, until:Date.now() + 5*60*60*1000};   // (the Worker's logins last 6 hours)
+      iceCache = {servers:servers, until:Date.now() + 90*60*1000};   // 90 min (safe for 2h or 6h relay logins)
       return servers;
     });
   }
@@ -4177,7 +4276,7 @@
   var live = {
     peer:null, conn:null, call:null, localStream:null, remoteStream:null,
     role:null, code:'', connected:false, partnerReady:false, remoteFacing:'user',
-    rtt:200, rounds:4, running:false, runId:0, pending:{}, early:{}, connectTimer:0,
+    rtt:200, rounds:4, running:false, runId:0, reqId:0, pending:{}, early:{}, connectTimer:0,
     signalTimer:0, slowTimer:0, slow:false,   // "can't reach the room server" / "still connecting…"
     ice:null,   // STUN (+ relay) servers for this room, from getIceServers()
     // Together ("duo") = both of you in one photo; Separate = two photos per shot (see TOGETHER below)
@@ -4347,7 +4446,7 @@
     live.refreshing = true;
     sendLive({type:'bye', refresh:true});
     showToast('Refreshing… ♡');
-    function go(){ leaving = true; location.replace(location.pathname + '?v=' + (String(ver).replace(/[^0-9]/g, '') || Date.now())); }
+    function go(){ leaving = true; location.replace(location.pathname + '?v=' + (String(ver).replace(/^v/i, '').replace(/[^0-9.]/g, '').replace(/\./g, '_') || Date.now())); }
     var save = state.shots.length && !session.pending ? saveSession() : Promise.resolve();
     save.then(function(){ setTimeout(go, 300); }, go);   // (a moment for the "bye" to reach your love)
   }
@@ -4363,7 +4462,7 @@
   }
 
   /* ---- camera + mic ---- */
-  function getLiveStream(){
+  function getLiveStream(req){
     var v = {facingMode: state.facingMode, width:{ideal:1280}, height:{ideal:720}};
     return navigator.mediaDevices.getUserMedia({video:v, audio:{echoCancellation:true, noiseSuppression:true}})
       .catch(function(err){
@@ -4371,6 +4470,10 @@
         return navigator.mediaDevices.getUserMedia({video:v, audio:false});   // e.g. no microphone
       })
       .then(function(stream){
+        if(req !== undefined && (req !== live.reqId || state.currentStep !== 'live')){
+          stream.getTracks().forEach(function(t){ t.stop(); });
+          return null;
+        }
         live.localStream = stream;
         showLocal();
         var hasMic = stream.getAudioTracks().length > 0;
@@ -4404,9 +4507,15 @@
   // open the camera (again) for the live room and swap it into the call without hanging up.
   // Used by ↻ (switch camera) and when the phone took the camera away (another app, a call…).
   function reopenLiveCamera(facing){
+    if(!live.localStream) return Promise.resolve(null);
+    var req = live.reqId;
     var old = live.localStream.getVideoTracks()[0];
     if(old) old.stop();   // many phones can't open two cameras at once
     return navigator.mediaDevices.getUserMedia({video:{facingMode:facing, width:{ideal:1280}, height:{ideal:720}}}).then(function(s){
+      if(!live.localStream || req !== live.reqId){
+        s.getTracks().forEach(function(t){ t.stop(); });
+        return null;
+      }
       var track = s.getVideoTracks()[0];
       // the call's video "sender" still points at the old camera track — swap it
       var pc = live.call && live.call.peerConnection, sender = null;
@@ -4466,20 +4575,28 @@
       setLiveError("This browser can't do live video. Try Chrome or Safari ♡");
       return;
     }
+    var req = ++live.reqId;
     $('liveCreateBtn').disabled = true; $('liveJoinBtn').disabled = true;
     // (the relay logins and the site's newest version are fetched while the camera starts: no waiting)
-    Promise.all([loadPeerJs(), getLiveStream(), getIceServers(), newerVersion()]).then(function(res){
+    Promise.all([loadPeerJs(), getLiveStream(req), getIceServers(), newerVersion()]).then(function(res){
+      var stream = res[1];
+      if(req !== live.reqId || state.currentStep !== 'live'){
+        if(stream) stream.getTracks().forEach(function(t){ t.stop(); });
+        if(stream && live.localStream === stream){ live.localStream = null; $('liveLocal').srcObject = null; }
+        return;
+      }
       live.ice = res[2];
       if(res[3]){ destroyLive(); showNewer(res[3], role, code); return; }   // refresh first, then the room
       if(role === 'host') openHostPeer(code || makeRoomCode(), 0, !!code);
       else openGuestPeer(code);
     }).catch(function(err){
+      if(req !== live.reqId || state.currentStep !== 'live') return;
       destroyLive();
       if(err && err.message === 'load') setLiveError("Couldn't load the live feature. Check your internet and try again ♡");
       else if(err && err.name === 'NotAllowedError') setLiveError('Please allow camera access to go live ♡');
       else setLiveError("Couldn't start your camera. Close other apps using it and try again ♡");
     }).then(function(){
-      $('liveCreateBtn').disabled = false; $('liveJoinBtn').disabled = false;
+      if(req === live.reqId){ $('liveCreateBtn').disabled = false; $('liveJoinBtn').disabled = false; }
     });
   }
   // reaching the room server can hang without any error on a weak or strict network: instead of
@@ -4489,6 +4606,19 @@
     live.signalTimer = setTimeout(function(){
       if(live.peer === peer && !peer.open && !peer.destroyed) failLive("Can't reach the room server. Check your internet and try again ♡");
     }, SIGNAL_TIMEOUT);
+  }
+  function bindPeerReconnect(peer){
+    var tries = 0, timer = 0;
+    peer.on('open', function(){ tries = 0; clearTimeout(timer); });
+    peer.on('disconnected', function(){
+      if(live.peer !== peer || peer.destroyed || tries >= 4 || navigator.onLine === false) return;
+      var delay = 1000 * Math.pow(2, tries++);   // 1s, 2s, 4s, 8s
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if(live.peer !== peer || peer.destroyed || !peer.disconnected || navigator.onLine === false) return;
+        try{ peer.reconnect(); }catch(e){}
+      }, delay);
+    });
   }
   // keep: coming back to YOUR room after a refresh — the room server may need a moment to free its code,
   // so we try the same code a few times before making a new one
@@ -4536,7 +4666,7 @@
       }
       peerError(err);
     });
-    peer.on('disconnected', function(){ if(live.peer === peer && !peer.destroyed) peer.reconnect(); });
+    bindPeerReconnect(peer);
   }
   // A phone knocks while the room already has someone: the same phone coming back (after a lost line
   // or a refresh — it names its earlier ids, "was") takes the place of its old self, and so does anyone
@@ -4584,7 +4714,7 @@
       }
       peerError(err);
     });
-    peer.on('disconnected', function(){ if(live.peer === peer && !peer.destroyed) peer.reconnect(); });
+    bindPeerReconnect(peer);
   }
   function peerError(err){
     var type = err && err.type;
@@ -4704,6 +4834,7 @@
   }
   // the phones found each other but couldn't open a line — not even through the relay
   function networkFail(){
+    iceCache = null;
     var msg = "We couldn't connect you two. Check both internet connections and try again ♡ If it keeps failing, one of you can switch between WiFi and mobile data.";
     if(live.role === 'host' && live.peer){
       dropPartner();
@@ -4720,6 +4851,7 @@
     live.conn = null; live.call = null; live.remoteStream = null;
     live.connected = false; live.partnerReady = false; live.partnerDuo = false; live.partnerVer = '';
     live.partnerTimer = false; live.helloSeen = false; live.partnerBye = '';
+    live.duoHalves = {};
     syncLiveTimer();
     endShotUI();   // your love left mid-count: the numbers stop, the face guides come back
     endTogether();   // designing together needs both of you (your design stays as it is)
@@ -4745,6 +4877,8 @@
     if(wasConnected && (bye === 'leave' || live.role !== 'host')) showToast('Your love left the room ♡');
   }
   function destroyLive(){
+    live.reqId++;
+    $('liveCreateBtn').disabled = false; $('liveJoinBtn').disabled = false;
     var peer = live.peer;
     // your love's page stops waiting for you (a refresh for a new version: they wait for you to come back)
     sendLive({type:'bye', refresh:live.refreshing});
@@ -4764,7 +4898,10 @@
 
   /* ---- messages between the phones ---- */
   function sendLive(msg){
-    try{ if(live.conn && live.conn.open) live.conn.send(msg); }catch(e){}
+    try{
+      if(live.conn && live.conn.open){ live.conn.send(msg); return true; }
+    }catch(e){}
+    return false;
   }
   function onLiveData(msg){
     if(!msg || typeof msg !== 'object') return;
@@ -5928,8 +6065,17 @@
      the strip's outer edge of the space (top of a Top space, bottom of a Bottom one) with the photos in a row
      beside them; a wide space (Grid) puts the words in the middle and the photos at its sides. The first time you
      move one of them yourself, everything stays where it is from then on ("arrange again" switches it back on).
-     Other frames keep your choice but don't show the space: your text goes below the photos as always. */
-  function canSpace(t){ return !!t && !t.custom && t.tab === 'plain' && (t.layout === 'strip' || t.layout === 'film'); }
+     Other frames keep your choice but don't show the space: your text goes below the photos as always.
+     (v4.24) Also the decorated frames (Illustrated, Characters, Moments; strip and Grid) and Polaroid. Their drawings
+     see the space as one more box (b.decoRects), so they decorate around it like around a photo; the stencil keeps
+     its middle clear (clipOutPhotos), the automatic arrangement keeps your words and photos in that middle, and both
+     are drawn after the drawings anyway (on top of them).
+     Custom frames don't get it (their images sit around the photos). */
+  function canSpace(t){
+    if(!t || t.custom) return false;
+    if(t.tab === 'plain') return t.layout === 'strip' || t.layout === 'film' || t.layout === 'polaroid';
+    return !!t.decor && t.layout === 'strip' && (t.tab === 'illustrated' || t.tab === 'characters' || t.tab === 'moments');
+  }
   function spaceOn(t){ return state.space !== 'none' && SPACE_ROW.indexOf(state.space) !== -1 && canSpace(t) ? state.space : ''; }
   function isSpacePhoto(it){ return !!it && it.p === 'S' && it.k === 'img'; }
   function spaceThings(list){ return (list || []).filter(function(it){ return it.p === 'S'; }); }
@@ -6041,7 +6187,8 @@
       return document.fonts.load(sty.w + ' 40px ' + sty.family, 'Our love ♡').catch(function(){});
     })).then(function(){ if(state.currentStep === 'customize') renderPreview(); });
   }
-  // drawn right on top of the strip (under the frame's drawings, the stickers and the space's photos)
+  // drawn on top of the strip and (v4.24) of a decorated frame's drawings, so nothing ever covers them; under the
+  // stickers and the space's photos
   function drawSpaceWords(ctx, b){
     var r = b && b.spaceRect;
     if(!r) return;
@@ -6076,9 +6223,12 @@
     if(!r) return null;
     var pics = state.placed.filter(function(it){ return isSpacePhoto(it) && itemAspect(it) > 0; }).slice(0, SPACE_PHOTOS);
     var text = spaceText();
-    var key = pics.map(function(it){ return it.id + ':' + itemAspect(it).toFixed(4); }).join(',') + '|' + text + '|' + state.spaceStyle + '|' + state.space;
+    // (v4.24) a decorated frame's drawings may peek over the space's outer band (like over a photo's edge, see
+    // clipOutPhotos): arranged automatically, the words and photos stay in the clear middle
+    var m = b.t.decor && state.popout ? SAFE_INSET * 640 + 8 : 28;
+    var key = pics.map(function(it){ return it.id + ':' + itemAspect(it).toFixed(4); }).join(',') + '|' + text + '|' + state.spaceStyle + '|' + state.space + '|' + m;
     if(b.spaceLay && b.spaceLayKey === key) return b.spaceLay;
-    var n = pics.length, m = 28, wordsFirst = state.space === 'top';
+    var n = pics.length, wordsFirst = state.space === 'top';
     var box = {x:r.cx - r.bw/2 + m, y:r.cy - r.bh/2 + m, w:r.bw - 2*m, h:r.bh - 2*m};
     var wide = r.bw / r.bh > 2, wb = null, slots = [];
     function row(a, count){   // side by side, overlapping a little
@@ -6450,13 +6600,26 @@
   function stickerDb(){
     if(stickerDbPromise) return stickerDbPromise;
     stickerDbPromise = new Promise(function(resolve){
-      var timer = setTimeout(function(){ resolve(null); }, 3000);   // a stuck database never blocks the studio
+      var settled = false;
+      function done(db){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if(!db) stickerDbPromise = null;
+        resolve(db);
+      }
+      var timer = setTimeout(function(){ done(null); }, 3000);   // a stuck database never blocks the studio
       try{
         var req = indexedDB.open('our-little-booth-stickers', 1);
         req.onupgradeneeded = function(){ req.result.createObjectStore('images', {keyPath:'id'}); };
-        req.onsuccess = function(){ clearTimeout(timer); resolve(req.result); };
-        req.onerror = req.onblocked = function(){ clearTimeout(timer); resolve(null); };
-      }catch(e){ clearTimeout(timer); resolve(null); }   // private windows: pictures last until the page closes
+        req.onsuccess = function(){
+          var db = req.result;
+          if(settled){ db.close(); return; }
+          db.onclose = db.onversionchange = function(){ try{ db.close(); }catch(e){} stickerDbPromise = null; };
+          done(db);
+        };
+        req.onerror = req.onblocked = function(){ done(null); };
+      }catch(e){ done(null); }   // private windows: pictures last until the page closes
     });
     return stickerDbPromise;
   }
@@ -6643,7 +6806,7 @@
       idol.raf = 0;
       var cv = $('idolCanvas'), W = idolStage().clientWidth, p = idolShown();
       if(!p || !W){ cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
-      var dpr = window.devicePixelRatio || 1, size = Math.round(W * dpr);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), size = Math.round(W * dpr);
       if(cv.width !== size || cv.height !== size){ cv.width = size; cv.height = size; }
       var ctx = cv.getContext('2d');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -7062,7 +7225,7 @@
   function unpackStickerImgs(arr){
     if(!Array.isArray(arr) || !arr.length) return Promise.resolve();
     var total = 0;
-    return arr.slice(0, 12).reduce(function(chain, x){
+    return arr.slice(0, MY_IMAGES_MAX).reduce(function(chain, x){
       return chain.then(function(){
         var id = x && typeof x.id === 'string' && /^[a-z0-9]{4,32}$/.test(x.id) ? x.id : null;
         var bytes = x && binaryOf(x.buf);
@@ -8474,12 +8637,26 @@
   function customDb(){
     if(customDbPromise) return customDbPromise;
     customDbPromise = new Promise(function(resolve){
+      var settled = false;
+      function done(db){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if(!db) customDbPromise = null;
+        resolve(db);
+      }
+      var timer = setTimeout(function(){ done(null); }, 3000);
       try{
         var req = indexedDB.open('our-little-booth', 1);
         req.onupgradeneeded = function(){ req.result.createObjectStore('frames', {keyPath:'id'}); };
-        req.onsuccess = function(){ resolve(req.result); };
-        req.onerror = function(){ resolve(null); };
-      }catch(e){ resolve(null); }   // private windows may block it — frames then last until the page closes
+        req.onsuccess = function(){
+          var db = req.result;
+          if(settled){ db.close(); return; }
+          db.onclose = db.onversionchange = function(){ try{ db.close(); }catch(e){} customDbPromise = null; };
+          done(db);
+        };
+        req.onerror = req.onblocked = function(){ done(null); };
+      }catch(e){ done(null); }   // private windows may block it; frames then last until the page closes
     });
     return customDbPromise;
   }
@@ -8487,9 +8664,11 @@
     return customDb().then(function(db){
       if(!db) return null;
       return new Promise(function(resolve, reject){
-        var tx = db.transaction('frames', mode), req = work(tx.objectStore('frames'));
-        tx.oncomplete = function(){ resolve(req ? req.result : null); };
-        tx.onerror = tx.onabort = function(){ reject(tx.error); };
+        try{
+          var tx = db.transaction('frames', mode), req = work(tx.objectStore('frames'));
+          tx.oncomplete = function(){ resolve(req ? req.result : null); };
+          tx.onerror = tx.onabort = function(){ reject(tx.error); };
+        }catch(e){ reject(e); }
       });
     });
   }
@@ -8778,11 +8957,18 @@
     syncBackupRow();
     return t;
   }
+  function customImageUsed(id){
+    return TEMPLATES.some(function(t){ return t.custom && t.rec.items.some(function(it){ return it.id === id; }); });
+  }
   function unregisterCustom(rec){
     var id = 'custom-' + rec.id;
     TEMPLATES = TEMPLATES.filter(function(x){ return x.id !== id; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-template="' + id + '"]'), function(c){ c.remove(); });
-    rec.items.forEach(function(it){ delete customImages[it.id]; });
+    rec.items.forEach(function(it){
+      if(customImageUsed(it.id)) return;
+      freeImage(customImages[it.id]);
+      delete customImages[it.id];
+    });
     syncBackupRow();
   }
   // on start: load saved frames from the device
@@ -8827,7 +9013,10 @@
   function closeCfEditor(){
     $('cfEditor').hidden = true;
     document.body.style.overflow = '';
-    if(cf.draft) cf.draft.items.forEach(forgetItemUrl);
+    if(cf.draft) cf.draft.items.forEach(function(it){
+      forgetItemUrl(it);
+      if(!customImageUsed(it.id)){ freeImage(customImages[it.id]); delete customImages[it.id]; }
+    });
     cf.draft = null;
   }
   function cfDraftTemplate(){ return customTemplate(cf.draft); }
@@ -8946,9 +9135,11 @@
   $('cfFile').addEventListener('change', function(){
     var file = this.files && this.files[0];
     this.value = '';
-    if(!file) return;
+    if(!file || !cf.draft) return;
     if(cf.draft.items.length >= CUSTOM_POSITIONS.length){ showToast('All 6 spots are used ♡ Remove one to add another'); return; }
+    var draft = cf.draft;
     prepareImage(file).then(function(blob){
+      if(!cf.draft || cf.draft !== draft) return;
       // a free spot: the quick start's next one, else bottom right, else the first free one (v4.12: one per spot)
       function free(pos){ return pos && !cf.draft.items.some(function(x){ return x.pos === pos; }); }
       var want = cf.pending.shift(), pos = free(want) ? want : free('br') ? 'br' :
@@ -8956,13 +9147,14 @@
       if(!pos){ showToast('All 6 spots are used ♡ Remove one to add another'); return; }
       var it = {id:cfUid(), pos:pos, size:42, v:3, blob:blob};   // v:3 = today's scale (42% = 70% before v4.11)
       return loadImage(blob).then(function(img){
+        if(!cf.draft || cf.draft !== draft){ freeImage(img); return; }
         customImages[it.id] = img;
         cf.draft.items.push(it);
         cf.sel = cf.draft.items.length - 1;
         renderCf();
         if(cf.pending.length) showToast('Now add the next image ♡');
       });
-    }).catch(function(){ showToast("We couldn't read that image. Try another one ♡"); });
+    }).catch(function(){ if(cf.draft === draft) showToast("We couldn't read that image. Try another one ♡"); });
   });
   $('cfSize').addEventListener('input', function(){
     var it = cf.draft && cf.draft.items[cf.sel];
@@ -8970,8 +9162,11 @@
   });
   $('cfRemoveImg').addEventListener('click', function(){
     var d = cf.draft;
-    forgetItemUrl(d.items[cf.sel]);
+    if(!d) return;
+    var it = d.items[cf.sel];
+    forgetItemUrl(it);
     d.items.splice(cf.sel, 1);
+    if(it && !customImageUsed(it.id)){ freeImage(customImages[it.id]); delete customImages[it.id]; }
     cf.sel = d.items.length ? Math.min(cf.sel, d.items.length - 1) : -1;
     renderCf();
   });
@@ -8987,7 +9182,7 @@
                items:d.items.map(function(it){ return {id:it.id, pos:it.pos, size:it.size, v:3, blob:it.blob}; })};
     var old = TEMPLATES.filter(function(t){ return t.id === 'custom-' + rec.id; })[0];
     if(old) old.rec.items.forEach(function(it){   // forget images this edit removed
-      if(!rec.items.some(function(x){ return x.id === it.id; })) delete customImages[it.id];
+      if(!rec.items.some(function(x){ return x.id === it.id; })){ freeImage(customImages[it.id]); delete customImages[it.id]; }
     });
     customDbRun('readwrite', function(store){ return store.put(rec); }).then(function(res){
       if(res === null) showToast("Saved for now. This browser can't keep it after you close the page");
@@ -9123,13 +9318,13 @@
         });
       });
     }, Promise.resolve()).then(function(){ rec.items = items; return rec; }, function(err){
-      items.forEach(function(it){ delete customImages[it.id]; });
+      items.forEach(function(it){ freeImage(customImages[it.id]); delete customImages[it.id]; });
       throw err;
     });
   }
   // My images from a backup file: each checked and re-drawn by us; ones already here are skipped
   function restoreMyImages(arr){
-    var out = {added:0, had:0, bad:0, full:false};
+    var out = {added:0, had:0, bad:0, unsaved:0, full:false};
     if(!Array.isArray(arr) || !arr.length) return Promise.resolve(out);
     return loadMyImages().then(function(list){
       return arr.slice(0, MY_IMAGES_MAX * 2).reduce(function(chain, x){
@@ -9141,7 +9336,12 @@
           if(!id || !bytes){ out.bad++; return; }
           return prepareStickerImage(new Blob([bytes])).then(function(blob){
             var rec = {id:id, blob:blob, created:typeof x.created === 'number' && isFinite(x.created) ? x.created : Date.now()};
-            return loadStickerImg(id, blob).then(function(){ out.added++; return putMyImage(rec); });
+            return loadStickerImg(id, blob).then(function(){
+              return putMyImage(rec).then(function(res){
+                if(res !== null) out.added++;
+                else out.unsaved++;
+              }, function(){ out.unsaved++; });
+            });
           }, function(){ out.bad++; });
         });
       }, Promise.resolve());
@@ -9165,7 +9365,7 @@
         showToast("That isn't a frame backup from Our Little Photo Booth ♡");
         return;
       }
-      var added = 0, had = 0, bad = 0;
+      var added = 0, had = 0, bad = 0, unsaved = 0;
       return data.frames.slice(0, MAX_BACKUP_FRAMES).reduce(function(chain, f){
         return chain.then(function(){
           var here = f && TEMPLATES.some(function(t){
@@ -9175,8 +9375,10 @@
           if(here){ had++; return; }
           return restoreFrame(f).then(function(rec){
             registerCustom(rec);
-            added++;
-            return customDbRun('readwrite', function(store){ return store.put(rec); }).catch(function(){});
+            return customDbRun('readwrite', function(store){ return store.put(rec); }).then(function(res){
+              if(res !== null) added++;
+              else unsaved++;
+            }, function(){ unsaved++; });
           }, function(){ bad++; });
         });
       }, Promise.resolve()).then(function(){
@@ -9190,6 +9392,7 @@
         var msg = parts.length ? 'Restored ' + parts.join(' and ') + ' ♡' : 'Nothing new to restore ♡';
         if(had + pics.had) msg += ' (' + (had + pics.had) + ' already here)';
         if(bad + pics.bad) msg += ' · ' + (bad + pics.bad) + " couldn't be opened";
+        if(unsaved + pics.unsaved) msg += ' · ' + (unsaved + pics.unsaved) + " couldn't be saved to this device";
         if(pics.full) msg += ' · My images is full (' + MY_IMAGES_MAX + ')';
         showToast(msg);
       });
@@ -10085,6 +10288,7 @@
   // a point on the strip → drawing units: from the middle of the photo you draw on, 1000 = its width
   function drawUnits(p){
     var r = rectOf(base, st.draw.p);
+    if(!r || !r.w) return null;
     return {x:(p.x - r.cx) * 1000 / r.w, y:(p.y - r.cy) * 1000 / r.w, k:1000 / r.w};
   }
   function startStroke(e){
@@ -10092,15 +10296,18 @@
     if(!rectOf(base, d.p)) return;
     if(d.strokes.length >= DRAW_MAX_STROKES || d.points >= DRAW_MAX_POINTS - 20){ showToast('This drawing is full ♡ Tap DONE and start another'); return; }
     var q = drawUnits(stWorld(e));
+    if(!q) return;
     st.stroke = newStroke(stPen.pen, stPen.c, stPen.sz);
     strokePoint(st.stroke, q.x, q.y, 0);
   }
   function moveStroke(e){
+    if(!st.draw) return;
     var list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;   // (all the points a fast finger passed)
     if(!list || !list.length) list = [e];
     var room = Math.min(DRAW_MAX_LINE, DRAW_MAX_POINTS - st.draw.points);
     for(var i = 0; i < list.length && st.stroke; i++){
       var p = stWorld(list[i]), q = drawUnits(p);
+      if(!q) return;
       strokePoint(st.stroke, q.x, q.y, 1.5 * p.u * q.k);   // a new point every 1.5 screen pixels
       if(st.stroke.pts.length / 2 >= room){ endStroke(); showToast('That line is long enough ♡ Lift your finger and go on'); }
     }
@@ -10260,8 +10467,8 @@
     var d = currentDesign(), t = templateById(d.templateId);
     btn.disabled = true;
     Promise.all([t.custom ? packFrame(t.rec) : null, packStickerImgs(usedImgIds(d.placed))]).then(function(res){
-      sendLive({type:'design', design:partnerDesign(d), frame:res[0], imgs:res[1], draws:packDraws(usedDrawIds(d.placed))});
-      showToast('Sent to your love ♡');
+      var ok = sendLive({type:'design', design:partnerDesign(d), frame:res[0], imgs:res[1], draws:packDraws(usedDrawIds(d.placed))});
+      showToast(ok ? 'Sent to your love ♡' : "Couldn't send your design. Check the connection and try again ♡");
     }).catch(function(){
       showToast("Couldn't send your design. Please try again ♡");
     }).then(function(){
@@ -10389,15 +10596,15 @@
       c.width = Math.round(b.w*k); c.height = Math.round(b.h*k);
       ctx.setTransform(k, 0, 0, k, 0, 0);
       ctx.drawImage(b.canvas, 0, 0);
-      drawSpaceWords(ctx, b);   // (v4.22) the words in the extra space
       drawDecorLayer(ctx, b, 0, false);
+      drawSpaceWords(ctx, b);   // (v4.22) the words in the extra space (v4.24: over the frame's drawings)
       drawStickerPicks(ctx, b.w, b.h, b.accent, '#fff', 0, false);
       drawPlaced(ctx, b, 0, false, null);
       drawLabels(ctx, b);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     });
   }
-  function forgetImages(rec){ rec.items.forEach(function(it){ delete customImages[it.id]; }); }
+  function forgetImages(rec){ rec.items.forEach(function(it){ freeImage(customImages[it.id]); delete customImages[it.id]; }); }
   function offerDesign(d, rec, kind){
     if(live.running){ setTimeout(function(){ offerDesign(d, rec, kind); }, 1000); return; }   // not during a countdown
     closeStudio();   // (your stickers stay) — the question shows over the editor
@@ -10761,7 +10968,7 @@
       var raw = data.design;
       if(!raw || typeof raw !== 'object' || !cleanDesign(raw)) return o;
       // the pictures and drawings its stickers use come first (cleanDesign keeps only stickers whose picture is here)
-      var imgs = (Array.isArray(data.imgs) ? data.imgs : []).slice(0, 12).map(function(x){
+      var imgs = (Array.isArray(data.imgs) ? data.imgs : []).slice(0, MY_IMAGES_MAX).map(function(x){
         return {id:x && x.id, buf:x && bytesOf(x.b64)};
       });
       return unpackStickerImgs(imgs).then(function(){
@@ -10978,7 +11185,7 @@
      asks how to join it — with your photos from earlier, by taking your photos now (theirs wait, their design
      already on the camera; the usual "From your love" card comes when your strip is done), or just theirs. */
   var LOVE_URL = 'https://booth-love.fadlefatra.workers.dev/';   // the Worker's address (not a secret), ending in '/'. Empty = no links, files only
-  var LOVE_LINK_MAX = 10 * 1024 * 1024;
+  var LOVE_LINK_MAX = 6 * 1024 * 1024;
   var LOVE_HEAD = [79, 76, 76, 49];   // "OLL1": the start of every locked package
   var loveLink = null;      // the link this page was opened with {id, key, exp}
   var loveCard = null;      // what the link card offers right now {o, actions}
@@ -11052,8 +11259,11 @@
     return loveFetch(LOVE_URL + 'love/' + id, {method:'GET'}, 45000, function(res){
       if(res.status === 404) throw new Error('gone');
       if(!res.ok) throw new Error('server');
-      if(Number(res.headers.get('Content-Length') || 0) > LOVE_LINK_MAX * 1.3) throw new Error('broken');
-      return res.arrayBuffer();
+      if(Number(res.headers.get('Content-Length') || 0) > LOVE_LINK_MAX * 1.35) throw new Error('broken');
+      return res.arrayBuffer().then(function(buf){
+        if(buf.byteLength > LOVE_LINK_MAX * 1.35) throw new Error('broken');
+        return buf;
+      });
     });
   }
 
@@ -11383,10 +11593,14 @@
     Promise.all([t.custom ? packFrame(t.rec) : null, packStickerImgs(imgIds)]).then(function(res){
       var frame = res[0];
       if(!together.inviting) return;
+      if(!sendLive({type:'together-invite', design:partnerDesign(d), frame:frame, imgs:res[1], draws:packDraws(drawIds)})){
+        together.inviting = false; syncLiveDesign();
+        showToast("Couldn't send the invite. Check the connection and try again ♡");
+        return;
+      }
       if(t.custom) together.sentFrames[t.rec.id] = true;
       imgIds.forEach(function(id){ together.sentImgs[id] = true; });
       drawIds.forEach(function(id){ together.sentDraws[id] = true; });
-      sendLive({type:'together-invite', design:partnerDesign(d), frame:frame, imgs:res[1], draws:packDraws(drawIds)});
       showToast('Invite sent. Waiting for your love ♡');
       clearTimeout(together.inviteTimer);
       together.inviteTimer = setTimeout(function(){
@@ -11452,7 +11666,6 @@
       if(JSON.stringify(d[k]) !== JSON.stringify(together.last[k])){ patch[k] = d[k]; changed = true; }
     });
     if(!changed) return;
-    together.last = d;
     var t = templateById(d.templateId);
     var custom = patch.templateId && t.custom;
     var needsFrame = custom && !together.sentFrames[t.rec.id];
@@ -11462,10 +11675,11 @@
     if(patch.placed) patch.placed = placedToPartner(patch.placed);
     Promise.all([needsFrame ? packFrame(t.rec) : null, packStickerImgs(imgIds)]).then(function(res){
       var frame = res[0];
+      if(!sendLive({type:'together-change', patch:patch, frameId:custom ? frameKey(t.rec) : null, frame:frame, imgs:res[1], draws:packDraws(drawIds)})) return;
+      together.last = d;
       if(frame) together.sentFrames[t.rec.id] = true;
       imgIds.forEach(function(id){ together.sentImgs[id] = true; });
       drawIds.forEach(function(id){ together.sentDraws[id] = true; });
-      sendLive({type:'together-change', patch:patch, frameId:custom ? frameKey(t.rec) : null, frame:frame, imgs:res[1], draws:packDraws(drawIds)});
     }).catch(function(){ /* the next change sends everything that differs again */ });
   }
   function receiveTogetherChange(msg){
@@ -11546,15 +11760,28 @@
   function sessionDb(){
     if(sessionDbPromise) return sessionDbPromise;
     sessionDbPromise = new Promise(function(resolve){
+      var settled = false;
+      function done(db){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if(!db) sessionDbPromise = null;
+        resolve(db);
+      }
       // some browsers never answer (a stuck or buggy database): after 3 s we go on without auto-save,
       // so START and LIVE can never hang waiting for it
-      var timer = setTimeout(function(){ resolve(null); }, 3000);
+      var timer = setTimeout(function(){ done(null); }, 3000);
       try{
         var req = indexedDB.open('our-little-booth-session', 1);
         req.onupgradeneeded = function(){ req.result.createObjectStore('last'); };
-        req.onsuccess = function(){ clearTimeout(timer); resolve(req.result); };
-        req.onerror = req.onblocked = function(){ clearTimeout(timer); resolve(null); };
-      }catch(e){ clearTimeout(timer); resolve(null); }   // private windows may block it: then there's simply no auto-save
+        req.onsuccess = function(){
+          var db = req.result;
+          if(settled){ db.close(); return; }
+          db.onclose = db.onversionchange = function(){ try{ db.close(); }catch(e){} sessionDbPromise = null; };
+          done(db);
+        };
+        req.onerror = req.onblocked = function(){ done(null); };
+      }catch(e){ done(null); }   // private windows may block it: then there's simply no auto-save
     });
     return sessionDbPromise;
   }
@@ -11804,6 +12031,7 @@
     var o = {raf:0, base:null};
     o.stop = function(){
       cancelAnimationFrame(o.raf); o.raf = 0;
+      o.base = null;
       canvasEl.getContext('2d').clearRect(0, 0, canvasEl.width, canvasEl.height);   // don't leave a frozen frame behind
     };
     o.start = function(getIndex, n){
@@ -11815,7 +12043,7 @@
       var start = performance.now(), pacer = makePacer();
       (function tick(now){
         if(!paceFrame(pacer, now)){ o.raf = requestAnimationFrame(tick); return; }
-        var dpr = window.devicePixelRatio || 1;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var size = Math.round(canvasEl.clientWidth * dpr);
         if(canvasEl.width !== size || canvasEl.height !== size){ canvasEl.width = size; canvasEl.height = size; }
         var ctx = canvasEl.getContext('2d');
@@ -11909,8 +12137,16 @@
     look.grid = grid;   // (v4.21) a plain frame's grid is its strip layout with 2 per row (drawStripLayout)
     look.space = layout ? '' : spaceOn(t);   // (v4.22) the extra space (not on the home gallery / custom-frame bases)
     var size = (grid && t.decor ? drawDecoGridLayout : (LAYOUTS[t.layout] || drawStripLayout))(canvas, look);
+    // (v4.24) a decorated frame with the extra space: its drawings see the space as one more box, first (Top) or
+    // last (Bottom), so they decorate around it like around a photo (the stencil keeps its middle clear)
+    var decoRects = look.decoRects || null;
+    if(look.spaceRect && t.decor){
+      var sr = look.spaceRect, spBox = {cx:sr.cx, cy:sr.cy, w:sr.bw, h:sr.bh, rot:0};
+      decoRects = (look.decoRects || look.rects).slice();
+      if(look.space === 'top') decoRects.unshift(spBox); else decoRects.push(spBox);
+    }
     var b = {canvas:canvas, w:size.w, h:size.h, t:t, hex:hex, dark:dark,
-             accent:look.accent, textColor:look.textColor, rects:look.rects, decoRects:look.decoRects || null,
+             accent:look.accent, textColor:look.textColor, rects:look.rects, decoRects:decoRects,
              spaceRect:look.spaceRect || null, ink:t.ink ? t.ink(look) : look.textColor};
     // thumbnails are static pictures, so they get their decorations (v4.22: and the space's words) baked in right away
     if(scale && scale < 1 && (t.decor || b.spaceRect)){
@@ -11965,6 +12201,9 @@
     }
   }
   // a stencil: the whole strip minus the middle of every photo (inset 0 = the whole photo)
+  // (v4.24) the extra space is kept clear like a photo: its middle always (with pop-out off: all of it; with pop-out
+  // on the drawings may peek over its outer band, as wide as a photo's). Your words and the space's photos are drawn
+  // after the drawings, so they're on top of them anyway.
   function clipOutPhotos(ctx, b, inset){
     ctx.beginPath();
     ctx.rect(0, 0, b.w, b.h);
@@ -11974,6 +12213,12 @@
       for(var i=1;i<4;i++) ctx.lineTo(pts[i][0], pts[i][1]);
       ctx.closePath();
     });
+    var sr = b.spaceRect;
+    if(sr){
+      var band = inset * 640, hw = Math.max(0, sr.bw/2 - band), hh = Math.max(0, sr.bh/2 - band);
+      ctx.moveTo(sr.cx - hw, sr.cy - hh); ctx.lineTo(sr.cx + hw, sr.cy - hh);
+      ctx.lineTo(sr.cx + hw, sr.cy + hh); ctx.lineTo(sr.cx - hw, sr.cy + hh); ctx.closePath();
+    }
     ctx.clip('evenodd');   // "evenodd" turns each inner rectangle into a hole in the stencil
   }
   // "me ♡ / you ♡" pills; each frame can move them to a corner its characters leave free (labelAt)
@@ -12019,8 +12264,8 @@
     ctx.clearRect(0,0,w,h);
     ctx.setTransform(w/base.w, 0, 0, h/base.h, 0, 0);
     ctx.drawImage(base.canvas, 0, 0, base.w, base.h);
-    drawSpaceWords(ctx, base);   // (v4.22) the words in the extra space (under the stickers and the space's photos)
     drawDecorLayer(ctx, base, t, state.animated);
+    drawSpaceWords(ctx, base);   // (v4.22) the words in the extra space (under the stickers and the space's photos; v4.24: over the frame's drawings)
     drawStickerPicks(ctx, base.w, base.h, base.accent, '#fff', t, state.animated);
     drawPlaced(ctx, base, t, state.animated, null);
     drawLabels(ctx, base);
@@ -12164,19 +12409,22 @@
      box as wide as the whole block (L.decoRects): their corners are the outer corners, their side bits sit on
      the outer edges, and with 3 photos the bottom corners stay out in the free space beside the last photo.
      Checked like the strips: nothing in a photo's middle or the text (28 frames × 2/3/4 photos). */
+  // (v4.24) L.space 'top' | 'bottom': the extra space as wide as the whole block (like a plain grid's)
   function drawDecoGridLayout(canvas, L){
     var PAD = 40, CELL = 640, GAP = 26, cols = 2;
     var rows = Math.ceil(L.n / cols), blockW = cols*CELL + (cols-1)*GAP;
     var headerH = 96, footerH = 130;   // decorated frames: room above and below the photos for their drawings
+    var sp = L.space || '', spH = sp ? SPACE_H + GAP : 0;
     var W = PAD*2 + blockW;
-    var H = headerH + rows*CELL + (rows-1)*GAP + footerH + PAD;
+    var H = headerH + spH + rows*CELL + (rows-1)*GAP + footerH + PAD;
     var ctx = prepCanvas(canvas, W, H, L.scale);
     paintBackground(ctx, W, H, L.hex, L.isWhite);
     if(L.t.pattern) L.t.pattern(ctx, W, H, L);
     drawBorder(ctx, W, H, L.accent, L.t.thin);
     L.decoRects = [];
+    var top0 = headerH + (sp === 'top' ? spH : 0);   // the first row of photos (a Top space comes first)
     for(var r=0; r<rows; r++){
-      var inRow = Math.min(cols, L.n - r*cols), rowW = inRow*CELL + (inRow-1)*GAP, y = headerH + r*(CELL+GAP);
+      var inRow = Math.min(cols, L.n - r*cols), rowW = inRow*CELL + (inRow-1)*GAP, y = top0 + r*(CELL+GAP);
       for(var c=0; c<inRow; c++){
         var x = (W - rowW)/2 + c*(CELL+GAP), i = r*cols + c;
         drawPhotoInto(ctx, i, x, y, CELL, CELL, L.filter, 16);
@@ -12185,8 +12433,13 @@
       L.decoRects.push({cx:W/2, cy:y + CELL/2, w:blockW, h:CELL, rot:0});
     }
     var e = {w:W, h:H, rects:L.rects};
+    var photosEnd = top0 + rows*CELL + (rows-1)*GAP;
+    if(sp){
+      var spTop = sp === 'top' ? headerH : photosEnd + GAP;
+      L.spaceRect = {cx:W/2, cy:spTop + SPACE_H/2, w:CELL, h:SPACE_H, rot:0, bw:blockW, bh:SPACE_H};
+    }
     drawHeader(ctx, L.title, W, L.textColor, titleLane(L.t, e));
-    drawFooter(ctx, W, headerH + rows*CELL + (rows-1)*GAP + 46, L.textColor, textLane(L.t, e));
+    drawFooter(ctx, W, (sp === 'bottom' ? photosEnd + spH : photosEnd) + 46, L.textColor, textLane(L.t, e), null, !!sp);
     return {w:W, h:H};
   }
 
@@ -12220,13 +12473,19 @@
     return {w:W, h:H};
   }
 
+  // (v4.24) L.space 'top' | 'bottom': the extra space as wide as two cards side by side (one photo: the sheet gets
+  // that width too, the card stays in the middle), ¾ as high; your text then lives in it instead of on the last card
   function drawPolaroidLayout(canvas, L){
     var cols = L.n <= 1 ? 1 : 2;
     var rows = Math.ceil(L.n/cols);
     var cardW = 300, cardH = 360, gap = 34, pad = 44;
     var headerH = L.title ? 90 : 30;
+    var sp = L.space || '', spW = 2*cardW + gap, spH = Math.round(spW * 0.75);
     var w = cols*cardW + (cols+1)*gap;
-    var h = headerH + rows*cardH + (rows+1)*gap + pad;
+    if(sp) w = Math.max(w, spW + 2*gap);
+    var x0 = (w - (cols*cardW + (cols+1)*gap)) / 2;   // the cards' left edge (0 without the space)
+    var y0 = sp === 'top' ? spH + gap : 0;            // the cards move down below a Top space
+    var h = headerH + rows*cardH + (rows+1)*gap + pad + (sp ? spH + gap : 0);
     var ctx = prepCanvas(canvas, w, h, L.scale);
     paintBackground(ctx, w, h, L.hex, L.isWhite);
     if(L.t.pattern) L.t.pattern(ctx, w, h, L);
@@ -12236,11 +12495,11 @@
       ctx.textAlign = 'center';
       ctx.fillText(L.title, w/2, 54);
     }
-    var photoSize = cardW - 28;
+    var photoSize = cardW - 28, caption = !sp && state.customText;
     for(var i=0;i<L.n;i++){
       var col = i % cols, row = Math.floor(i/cols);
-      var ccx = gap + col*(cardW+gap) + cardW/2;
-      var ccy = headerH + gap + row*(cardH+gap) + cardH/2;
+      var ccx = x0 + gap + col*(cardW+gap) + cardW/2;
+      var ccy = y0 + headerH + gap + row*(cardH+gap) + cardH/2;
       var rot = (i % 2 === 0 ? -1 : 1) * (2 + (i%3)) * Math.PI/180;
       ctx.save();
       ctx.translate(ccx, ccy);
@@ -12253,11 +12512,15 @@
       ctx.fillStyle = '#3B1626';   // the card is always white, so its caption is always dark
       ctx.font = "500 16px 'Dancing Script', cursive";
       ctx.textAlign = 'center';
-      ctx.fillText(i===L.n-1 && state.customText ? state.customText.slice(0,20) : '♡', 0, cardH/2 - 18);
+      ctx.fillText(i===L.n-1 && caption ? caption.slice(0,20) : '♡', 0, cardH/2 - 18);
       ctx.restore();
       // the photo sits 30px above the card's center; rotate that offset with the card
       var off = -cardH/2 + 14 + photoSize/2;
       L.rects.push({cx:ccx - Math.sin(rot)*off, cy:ccy + Math.cos(rot)*off, w:photoSize, h:photoSize, rot:rot});
+    }
+    if(sp){
+      var spTop = sp === 'top' ? headerH + gap : headerH + gap + rows*(cardH+gap);
+      L.spaceRect = {cx:w/2, cy:spTop + spH/2, w:spW, h:spH, rot:0, bw:spW, bh:spH};
     }
     if(state.showDate) drawFooterDate(ctx, w, h-14, L.textColor);
     return {w:w, h:h};
@@ -12785,7 +13048,7 @@
           var a = document.createElement('a');
           a.href = url; a.download = filename;
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
           showToast('Saved to your device ♡');
         }catch(e){
           showToast("Couldn't save the file. Press and hold the picture to save it ♡");
@@ -12814,7 +13077,10 @@
     job.promise = new Promise(function(resolve, reject){
       var canvas = document.createElement('canvas');   // not the result canvas: it may be animating
       drawFrame(canvas, 0);
-      canvas.toBlob(function(blob){ blob ? resolve(blob) : reject(new Error('blob')); }, 'image/png');
+      canvas.toBlob(function(blob){
+        canvas.width = 0; canvas.height = 0;
+        blob ? resolve(blob) : reject(new Error('blob'));
+      }, 'image/png');
     });
     job.promise.then(function(blob){ job.blob = blob; }, function(){ if(photoJob === job) photoJob = null; });
     photoJob = job;
@@ -12851,7 +13117,7 @@
     videoJob = job;
     recording = true;
     job.promise = new Promise(function(resolve, reject){
-      var done = false, rec = null, stream = null, chunks = [], watchdog = 0;
+      var done = false, rec = null, stream = null, rc = null, chunks = [], watchdog = 0;
       function stopRec(){ try{ if(rec && rec.state !== 'inactive') rec.stop(); }catch(e){} }
       function finish(err, v){
         if(done) return;
@@ -12859,6 +13125,7 @@
         clearTimeout(watchdog);
         document.removeEventListener('visibilitychange', onHide);
         if(stream) stream.getTracks().forEach(function(tr){ tr.stop(); });
+        if(rc){ rc.width = 0; rc.height = 0; rc = null; }
         if(err && err.message === 'failed') videoFailedFor = forBase;
         if(videoJob === job){ videoJob = null; recording = false; syncSaveButtons(); }
         if(err) reject(err); else resolve(v);
@@ -12872,7 +13139,7 @@
       job.cancel = function(){ stopRec(); finish(new Error('cancelled')); };
       try{
         var scale = Math.min(1, 1440 / Math.max(base.w, base.h));
-        var rc = document.createElement('canvas');
+        rc = document.createElement('canvas');
         drawFrame(rc, 0, scale);
         stream = rc.captureStream(30);
         rec = new MediaRecorder(stream, {mimeType:type, videoBitsPerSecond:5000000});
@@ -13172,13 +13439,26 @@
   function albumDb(){
     if(albumDbPromise) return albumDbPromise;
     albumDbPromise = new Promise(function(resolve){
-      var timer = setTimeout(function(){ resolve(null); }, 3000);   // a stuck database must never hang the page
+      var settled = false;
+      function done(db){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if(!db) albumDbPromise = null;
+        resolve(db);
+      }
+      var timer = setTimeout(function(){ done(null); }, 3000);   // a stuck database must never hang the page
       try{
         var req = indexedDB.open('our-little-booth-album', 1);
         req.onupgradeneeded = function(){ req.result.createObjectStore('memories', {keyPath:'id'}); };
-        req.onsuccess = function(){ clearTimeout(timer); resolve(req.result); };
-        req.onerror = req.onblocked = function(){ clearTimeout(timer); resolve(null); };
-      }catch(e){ clearTimeout(timer); resolve(null); }
+        req.onsuccess = function(){
+          var db = req.result;
+          if(settled){ db.close(); return; }
+          db.onclose = db.onversionchange = function(){ try{ db.close(); }catch(e){} albumDbPromise = null; };
+          done(db);
+        };
+        req.onerror = req.onblocked = function(){ done(null); };
+      }catch(e){ done(null); }
     });
     return albumDbPromise;
   }
@@ -13728,6 +14008,7 @@
         for(var k = 0; k < count; k++){
           if(p + 46 > cd.length || d.getUint32(p, true) !== 0x02014b50) throw new Error('notours');
           var nlen = d.getUint16(p + 28, true), xlen = d.getUint16(p + 30, true), clen = d.getUint16(p + 32, true);
+          if(p + 46 + nlen + xlen + clen > cd.length) throw new Error('notours');
           var name = String.fromCharCode.apply(null, cd.subarray(p + 46, p + 46 + nlen));
           out[name] = {method:d.getUint16(p + 10, true), csize:d.getUint32(p + 20, true), usize:d.getUint32(p + 24, true), off:d.getUint32(p + 42, true)};
           p += 46 + nlen + xlen + clen;
@@ -13918,6 +14199,111 @@
       document.head.appendChild(s);
     }
   })();
+
+  /* ================= REPORT A PROBLEM (v4.25) =================
+     A small form (footer link, and REPORT on every "Couldn't …" message): what happened, an optional contact, and
+     (ticked by default, with "see what's sent") technical info: version, page, browser, screen, frame / layout /
+     space, how many photos, live room or not, and the recent problems on this device (errLog). Never photos, never
+     your text on the strip. It goes to our own Worker (report-worker.js, Cloudflare KV, kept 90 days), read by the
+     owner on the Worker's password page. Off while REPORT_URL is empty. */
+  var REPORT_URL = '';   // the report Worker's address, ending in '/' (not a secret). Empty = no reports
+  var report = {busy:false};
+  function reportOn(){ return typeof REPORT_URL === 'string' && /^(https:\/\/[a-z0-9.-]+|http:\/\/localhost(:\d+)?)\/$/.test(REPORT_URL); }
+  function reportPage(){
+    var app = $('app') && $('app').dataset.view === 'app';
+    return app && /^[a-z-]{1,20}$/.test(state.currentStep || '') ? state.currentStep : 'home';
+  }
+  function reportTech(){
+    var L = [], t = templateById(state.templateId), page = reportPage();
+    L.push('Version: ' + APP_VERSION + ' · page: ' + page);
+    L.push('Browser: ' + String(navigator.userAgent || '').slice(0, 220));
+    L.push('Screen: ' + window.innerWidth + 'x' + window.innerHeight + ' @' + (Math.round((window.devicePixelRatio || 1) * 100) / 100) +
+           (IN_APP ? ' · in-app: ' + IN_APP : '') + (navigator.onLine === false ? ' · offline' : ''));
+    if(page !== 'home'){
+      L.push('Frame: ' + (t ? (t.custom ? 'custom frame' : t.id) : '?') + ' · ' + state.layout + ' · space ' + state.space +
+             ' · photos ' + state.shots.length + '/' + state.shotCount + (inRoom() ? ' · live room' : ''));
+    }
+    if(errLog.length){
+      L.push('Recent problems on this device:');
+      errLog.forEach(function(x){
+        var d = new Date(x.t);
+        L.push(' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + x.m + (x.at ? ' (line ' + x.at + ')' : ''));
+      });
+    } else L.push('Recent problems on this device: none');
+    return L.join('\n').slice(0, 3900);
+  }
+  function syncReportTech(){
+    $('reportTechText').textContent = $('reportTech').checked ? reportTech() : '(technical info is off)';
+  }
+  function syncReportSend(){
+    $('reportSend').disabled = report.busy;
+    $('reportSend').textContent = report.busy ? 'SENDING…' : 'SEND REPORT ♡';
+  }
+  function showReportErr(text){
+    $('reportErr').textContent = text;
+    $('reportErr').hidden = !text;
+  }
+  function openReport(){
+    if(!reportOn()) return;
+    showReportErr('');
+    $('reportTechText').hidden = true;
+    $('reportSee').setAttribute('aria-expanded', 'false');
+    $('reportSee').textContent = "see what's sent";
+    syncReportSend();
+    $('reportModal').hidden = false;
+    $('reportModal').scrollTop = 0;
+    // (a keyboard popping up on its own would cover half a phone's screen: only computers get the cursor in the box)
+    if(!IS_PHONE) setTimeout(function(){ $('reportMsg').focus(); }, 30);
+  }
+  function closeReport(){
+    if($('reportModal').hidden) return false;
+    $('reportModal').hidden = true;   // (what you typed stays, for when you open it again)
+    return true;
+  }
+  function sendReport(){
+    if(report.busy) return;
+    var msg = $('reportMsg').value.trim();
+    if(!msg){ showReportErr('Please write what happened first ♡'); if(!IS_PHONE) $('reportMsg').focus(); return; }
+    showReportErr('');
+    report.busy = true;
+    syncReportSend();
+    var body = JSON.stringify({msg:msg.slice(0, 1000), contact:$('reportContact').value.trim().slice(0, 120),
+                               tech:$('reportTech').checked ? reportTech() : '', ver:APP_VERSION, page:reportPage(), hp:''});
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+    // a plain-text body: no extra "may I?" request before it (like the love links)
+    fetch(REPORT_URL + 'report', {method:'POST', body:body, cache:'no-store', credentials:'omit', signal:ctrl ? ctrl.signal : undefined}).then(function(r){
+      return r.ok ? 'ok' : r.status === 429 ? 'slow' : r.status === 503 ? 'busy' : 'bad';
+    }, function(){ return 'net'; }).then(function(res){
+      clearTimeout(timer);
+      report.busy = false;
+      syncReportSend();
+      if(res === 'ok'){
+        $('reportMsg').value = ''; $('reportContact').value = '';
+        closeReport();
+        showToast('Thank you ♡ We got your report');
+        return;
+      }
+      showReportErr(res === 'slow' ? 'You sent a few reports already. Please try again in an hour ♡'
+                  : res === 'busy' ? 'Our little server is busy today. Please try again tomorrow ♡'
+                  : res === 'net' ? 'Not sent. Check your connection and try again ♡'
+                  : 'Not sent. Please try again ♡');
+    });
+  }
+  $('reportX').addEventListener('click', closeReport);
+  $('reportModal').addEventListener('click', function(e){ if(e.target === this) closeReport(); });
+  $('reportSend').addEventListener('click', sendReport);
+  $('reportSee').addEventListener('click', function(){
+    var open = $('reportTechText').hidden;
+    if(open) syncReportTech();
+    $('reportTechText').hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.textContent = open ? "hide what's sent" : "see what's sent";
+  });
+  $('reportTech').addEventListener('change', function(){ if(!$('reportTechText').hidden) syncReportTech(); });
+  $('footReport').addEventListener('click', openReport);
+  $('footReport').hidden = !reportOn();
+  $('reportNote').hidden = !reportOn();
 
   /* init */
   goToStep('count');   // (on the home page this adds no history entry)
